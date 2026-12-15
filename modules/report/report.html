@@ -22,7 +22,7 @@
             </div>
         </div>
         <div class="forecast-footer">
-            <p>Based on your SRS data, your overall recall probability will drop below <strong>70%</strong> in <strong>4 days</strong> if no review is conducted.</p>
+            <p id="decay-forecast-text">Save questions to your Library and this forecast uses your real review intervals.</p>
         </div>
     </div>
 
@@ -44,5 +44,15 @@
     <div class="card breakdown-section">
         <h3>Topic Proficiency</h3>
         <div id="topic-bars" class="topic-bars-container"></div>
+    </div>
+
+    <div class="card breakdown-section">
+        <h3>Mastery Ladder (Elo Rating per Topic)</h3>
+        <div id="elo-ladder"></div>
+    </div>
+
+    <div class="card breakdown-section">
+        <h3>Latest Mock Exam — Weak Areas</h3>
+        <div id="mock-weak"></div>
     </div>
 </div>

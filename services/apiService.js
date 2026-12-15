@@ -37,6 +37,11 @@ export const STUDY_TRACKS = [
     { name: 'Pakistan & KP General Knowledge', description: 'Pakistan and Khyber Pakhtunkhwa GK for KPPSC and competitive exams.', styleClass: 'topic-philosophy', interest: 'general' },
     { name: 'Islamic Studies', description: 'Islamiat essentials for board and competitive examinations.', styleClass: 'topic-medicine', interest: 'general' },
     { name: 'Cybersecurity', description: 'Security fundamentals, threats and defence. AI-powered when online.', styleClass: 'topic-robotics', interest: 'technology' },
+    { name: 'IELTS English', description: 'Band 5.5-7.5 grammar, academic vocabulary and reading skills.', styleClass: 'topic-arts', interest: 'general' },
+    { name: 'ISSB Intelligence', description: 'Verbal reasoning, series, coding and analogies for Army/Navy/PAF officer selection.', styleClass: 'topic-space', interest: 'defence' },
+    { name: 'CSS / PMS General Knowledge', description: 'Pakistan affairs, world GK and everyday science for civil service screening.', styleClass: 'topic-philosophy', interest: 'general' },
+    { name: 'Urdu — ادب و قواعد', description: 'Iqbal, Ghalib, Faiz and Urdu grammar for board, CSS and LAT.', styleClass: 'topic-ecology', interest: 'general' },
+    { name: 'Everyday Science', description: 'FPSC/KPPSC everyday science: body, inventions, units and space.', styleClass: 'topic-biology', interest: 'general' },
 ];
 
 export async function fetchTopics() {
@@ -86,10 +91,25 @@ export async function checkSystemStatus() {
 
 /**
  * The Gemini key lives ONLY on the server — never in the browser.
- * Live voice needs a server-side token broker, so until that exists
- * this returns null and the Aural module explains itself honestly
- * instead of pretending to connect with a fake key.
+ * Live voice uses the server token broker (/api/voice-token): the
+ * browser receives a single-use ephemeral token, never the real key.
  */
 export async function getAIClient() {
-    return null;
+    const res = await fetch(`${API_BASE_URL}/voice-token`, { method: 'POST' });
+    if (!res.ok) return null;
+    const { token } = await res.json();
+    if (!token) return null;
+    const { GoogleGenAI } = await import('@google/genai');
+    return new GoogleGenAI({ apiKey: token, apiVersion: 'v1beta' });
+}
+
+export async function fetchExams() {
+    try {
+        const res = await fetch(`${API_BASE_URL}/exams`);
+        return res.ok ? (await res.json()).exams : [];
+    } catch (e) { return []; }
+}
+
+export async function startMockExam(exam) {
+    return await postToServer('/mock-exam', { exam });
 }

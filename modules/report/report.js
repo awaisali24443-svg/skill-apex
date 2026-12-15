@@ -2,6 +2,7 @@
 import * as historyService from '../../services/historyService.js';
 import * as libraryService from '../../services/libraryService.js';
 import * as vfxService from '../../services/vfxService.js';
+import * as eloService from '../../services/eloService.js';
 
 let elements = {};
 
@@ -63,6 +64,34 @@ export function init() {
         } else {
             elements.gradeLetter.textContent = '—';
         }
+    }
+
+    const forecastEl = document.getElementById('decay-forecast-text');
+    if (forecastEl) {
+        const library = libraryService.getLibrary();
+        if (library.length > 0) {
+            const avg = library.reduce((acc, q) => acc + (q.srs?.interval || 1), 0) / library.length;
+            const days = Math.max(1, Math.round(avg * 0.7));
+            forecastEl.textContent = `Based on your ${library.length} saved questions (average review interval ${avg.toFixed(1)} days), recall starts dropping after about ${days} day${days === 1 ? '' : 's'} without review.`;
+        }
+    }
+
+    const eloEl = document.getElementById('elo-ladder');
+    if (eloEl) {
+        const ratings = Object.entries(eloService.getRatings()).sort((a, b) => b[1].rating - a[1].rating);
+        eloEl.innerHTML = ratings.length
+            ? ratings.map(([topic, r]) => `<p style="margin:0.35rem 0;"><strong>${String(topic).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</strong> — ${r.rating} (${eloService.ratingLabel(r.rating)}) · ${r.correct}/${r.answered} correct</p>`).join('')
+            : '<p>Play a quiz level and your Elo rating per topic appears here.</p>';
+    }
+
+    const mockEl = document.getElementById('mock-weak');
+    if (mockEl) {
+        let mocks = [];
+        try { mocks = JSON.parse(localStorage.getItem('skill-apex-mock-results') || '[]'); } catch (e) {}
+        mockEl.innerHTML = mocks.length
+            ? `<p><strong>${mocks[0].name}</strong> — ${mocks[0].percent}% (${mocks[0].passed ? 'passed' : 'not yet'})</p>` +
+              mocks[0].weak.map(w => `<p style="margin:0.35rem 0;">${w.cat}: ${w.pct}% ${w.pct < 50 ? '⚠️ drill this first' : ''}</p>`).join('')
+            : '<p>No mock exam yet. Open Mock Exams and test yourself under real exam timing.</p>';
     }
 
     renderDecayGraph();

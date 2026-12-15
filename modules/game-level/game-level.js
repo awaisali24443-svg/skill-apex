@@ -6,6 +6,7 @@ import * as historyService from '../../services/historyService.js';
 import * as stateService from '../../services/stateService.js';
 import * as firebaseService from '../../services/firebaseService.js';
 import { showToast } from '../../services/toastService.js';
+import * as eloService from '../../services/eloService.js';
 
 let currentQuestions = [];
 let currentQuestionIndex = 0;
@@ -61,6 +62,7 @@ function handleAnswer(index) {
     const isCorrect = index === q.correctAnswerIndex;
     
     cognitiveData.push({ latency, isCorrect });
+    eloService.recordAnswer(levelContext.topic, q.difficulty, isCorrect);
     
     if (isCorrect) {
         score++;
@@ -82,6 +84,13 @@ function handleAnswer(index) {
         document.getElementById('quiz-feedback-title').textContent = isCorrect ? 'Correct! Well done.' : `Not quite — correct answer: ${q.options[q.correctAnswerIndex]}`;
         document.getElementById('quiz-feedback-text').textContent =
             [q.explanation, q.technicalInsight].filter(Boolean).join(' ') || 'Review this concept in your Library after the level.';
+        const speakBtn = document.getElementById('quiz-speak-btn');
+        if (speakBtn) speakBtn.onclick = () => {
+            if (!('speechSynthesis' in window)) return showToast('Voice not supported in this browser.', 'error');
+            speechSynthesis.cancel();
+            speechSynthesis.speak(new SpeechSynthesisUtterance(
+                `${isCorrect ? 'Correct.' : 'The correct answer is ' + q.options[q.correctAnswerIndex] + '.'} ${q.explanation || ''}`));
+        };
         const nextBtn = document.getElementById('quiz-next-btn');
         nextBtn.textContent = isLast ? 'See Results' : 'Next Question';
         feedback.style.display = 'block';

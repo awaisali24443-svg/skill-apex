@@ -19,7 +19,7 @@ import http from 'http';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = '4.0.0';
+const VERSION = '4.1.0';
 const API_KEY = (process.env.API_KEY || process.env.GEMINI_API_KEY || '').trim();
 const HF_API_KEY = (process.env.HF_API_KEY || '').trim();
 const PORT = process.env.PORT || 3000;
@@ -39,13 +39,19 @@ try {
 const BANK_TOTAL = Object.values(QUESTION_BANK).reduce((n, arr) => n + (Array.isArray(arr) ? arr.length : 0), 0);
 
 const CATEGORY_KEYWORDS = [
-    ['computer-science', ['computer', 'programming', 'coding', 'javascript', 'python', 'java', 'software', 'data structure', 'algorithm', 'database', 'operating system', 'network', 'cyber', 'cloud', 'ai', 'machine learning', 'web']],
+    ['ielts', ['ielts']],
+    ['issb-intelligence', ['issb', 'intelligence test', 'verbal reasoning', 'army test', 'paf test', 'navy test']],
+    ['urdu', ['urdu']],
+    ['css-gk', ['css', 'pms', 'fpsc', 'civil service']],
+    ['everyday-science', ['everyday science']],
+    ['computer-it-fpsc', ['computer it', 'it mcqs', 'ms office']],
+    ['computer-science', ['computer', 'programming', 'coding', 'javascript', 'python', 'java', 'software', 'data structure', 'algorithm', 'database', 'operating system', 'network', 'cyber', 'cloud', 'machine learning', 'web']],
     ['biology', ['biology', 'mdcat', 'medical', 'cell', 'genetics', 'human body', 'zoology', 'botany']],
     ['chemistry', ['chemistry', 'organic', 'inorganic', 'chemical']],
     ['physics', ['physics', 'mechanics', 'electricity', 'optics', 'etea']],
     ['mathematics', ['math', 'algebra', 'calculus', 'geometry', 'trigonometry', 'statistics', 'probability']],
     ['english', ['english', 'grammar', 'vocabulary', 'essay', 'comprehension']],
-    ['pakistan-kp-gk', ['pakistan', 'kpk', 'khyber', 'pakhtunkhwa', 'general knowledge', 'gk', 'kppsc', 'current affairs', 'history', 'geography']],
+    ['pakistan-kp-gk', ['pakistan', 'kpk', 'khyber', 'pakhtunkhwa', 'general knowledge', 'kppsc', 'current affairs', 'history', 'geography']],
     ['islamic-studies', ['islam', 'islamiat', 'quran', 'seerat']],
 ];
 
@@ -155,7 +161,7 @@ async function generateAIContent({ model, prompt, schema, schemaDescription }) {
     if (ai) {
         try {
             const response = await withTimeout(ai.models.generateContent({
-                model: model || 'gemini-2.5-flash',
+                model: model || 'gemini-2.5-flash-lite',
                 contents: prompt,
                 config: {
                     systemInstruction: BASE_SYSTEM_INSTRUCTION,
@@ -232,6 +238,40 @@ function healthPayload() {
     };
 }
 app.get('/api/health', (req, res) => res.json(healthPayload()));
+
+// Voice tutor token broker: the real Gemini key NEVER leaves the server.
+// The browser gets a single-use ephemeral token (1 min to start, 30 min
+// session) locked to the Live model + tutor instructions.
+const voiceLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false,
+    message: { error: 'Voice session limit reached. Please wait a few minutes.' },
+});
+app.post('/api/voice-token', voiceLimiter, async (req, res) => {
+    if (!ai) return res.status(503).json({ error: 'Voice tutor needs a Gemini API key on the server (API_KEY). Quizzes and mock exams work offline.' });
+    try {
+        const model = process.env.LIVE_MODEL || 'gemini-2.5-flash-native-audio-preview-09-2025';
+        const token = await withTimeout(ai.authTokens.create({
+            config: {
+                uses: 1,
+                expireTime: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+                newSessionExpireTime: new Date(Date.now() + 60 * 1000).toISOString(),
+                liveConnectConstraints: {
+                    model,
+                    config: {
+                        responseModalities: ['AUDIO'],
+                        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } },
+                        systemInstruction: 'You are the Skill Apex voice tutor for students in Khyber Pakhtunkhwa, Pakistan. Help with MDCAT, ETEA, IELTS, ISSB, CSS and board exam preparation. Speak clearly, mix simple English with occasional Urdu words when the student struggles, ask one question at a time, and keep answers short.',
+                    },
+                },
+            },
+        }), AI_TIMEOUT_MS, 'Voice token');
+        if (!token?.name) throw new Error('No token returned.');
+        return res.json({ token: token.name, model });
+    } catch (e) {
+        console.warn('Voice token failed:', e.message);
+        return res.status(502).json({ error: 'Could not start voice session. Please try again.' });
+    }
+});
 app.post('/api/debug-status', (req, res) => res.json(healthPayload()));
 
 app.post('/api/generate-level-questions', aiLimiter, async (req, res) => {
@@ -240,7 +280,7 @@ app.post('/api/generate-level-questions', aiLimiter, async (req, res) => {
     if (!topic || level === null) return res.status(400).json({ error: 'A topic (max 120 chars) and level 1-100 are required.' });
     try {
         const result = await generateAIContent({
-            model: 'gemini-2.5-flash',
+            model: 'gemini-2.5-flash-lite',
             prompt: `Generate 5 elite-level questions for "${topic}" at Level ${level} (level 1 = beginner, level 100 = expert). Focus on concepts a student in Pakistan preparing for board exams, ETEA/MDCAT, or university must master. Each question must have exactly 4 options and one clearly correct answer.`,
             schemaDescription: "An object with a 'questions' array. Each question has 'question', 'options' (4 strings), 'correctAnswerIndex' (0-3), 'explanation', and 'technicalInsight'.",
             schema: QUIZ_SCHEMA,
@@ -259,7 +299,7 @@ app.post('/api/generate-journey-plan', aiLimiter, async (req, res) => {
     if (!topic) return res.status(400).json({ error: 'A topic (max 120 chars) is required.' });
     try {
         const result = await generateAIContent({
-            model: 'gemini-2.5-flash',
+            model: 'gemini-2.5-flash-lite',
             prompt: `Architect a learning journey for "${topic}" for a student in Pakistan. Give a realistic number of levels between 10 and 50.`,
             schemaDescription: "{ topicName: string, totalLevels: number, description: string, difficulty: 'Beginner'|'Intermediate'|'Advanced' }",
             schema: {
@@ -294,7 +334,7 @@ app.post('/api/generate-curriculum-outline', aiLimiter, async (req, res) => {
     if (!topic) return res.status(400).json({ error: 'A topic (max 120 chars) is required.' });
     try {
         const result = await generateAIContent({
-            model: 'gemini-2.5-flash',
+            model: 'gemini-2.5-flash-lite',
             prompt: `Create a high-level 5-chapter curriculum outline for a ${totalLevels}-level course on "${topic}".`,
             schemaDescription: '{ chapters: string[] }',
             schema: {
@@ -328,7 +368,7 @@ app.post('/api/explain-error', aiLimiter, async (req, res) => {
     }
     try {
         const result = await generateAIContent({
-            model: 'gemini-2.5-flash',
+            model: 'gemini-2.5-flash-lite',
             prompt: `The student is learning ${topic}. Question: "${question}". They chose "${userSelection}" but the correct answer is "${correctOption}". Explain the logical fallacy in their choice briefly and technically.`,
             schemaDescription: '{ explanation: string }',
             schema: { type: Type.OBJECT, properties: { explanation: { type: Type.STRING } } },
@@ -354,7 +394,7 @@ app.post('/api/interview-step', aiLimiter, async (req, res) => {
     try {
         const conversationLog = history.map(h => `${h.role === 'model' ? 'Interviewer' : 'User'}: ${h.text}`).join('\n');
         const result = await generateAIContent({
-            model: 'gemini-2.5-flash',
+            model: 'gemini-2.5-flash-lite',
             prompt: `You are an adaptive learning assistant conducting a placement interview.
 Topic: ${topic || 'Not yet specified'}.
 GOAL: Determine the user's skill level (1-100) for this topic.
@@ -414,6 +454,49 @@ If concluding: { "status": "complete", "message": "Summary of assessment", "reco
     }
 });
 
+
+// ---------------------------------------------------------------------------
+// Mock exams — Pakistan's biggest tests, pattern-accurate mini-mocks.
+// Real pattern shown to the student; mock is scaled to the offline bank.
+// ---------------------------------------------------------------------------
+const EXAMS = {
+    mdcat:  { name: 'MDCAT (Medical)', realPattern: '180 MCQs · 3 hours · Bio 81, Chem 45, Phys 36, Eng 9, Logical 9 · No negative marking · Pass 55%', mix: [['biology',8],['chemistry',5],['physics',4],['english',2],['issb-intelligence',1]], minutes: 20, negative: 0, passPercent: 55 },
+    etea:   { name: 'ETEA KP (Engineering/Medical)', realPattern: '100 MCQs · Physics 40, Maths 35, English 15, Chem/CS 10 · No negative marking in recent cycles', mix: [['physics',8],['mathematics',7],['english',3],['chemistry',2]], minutes: 20, negative: 0, passPercent: 50 },
+    ielts:  { name: 'IELTS (English Band)', realPattern: 'Listening 40Q · Reading 40Q · Writing 2 tasks · Speaking 11-14 min · Bands 0-9', mix: [['ielts',14],['english',6]], minutes: 25, negative: 0, passPercent: 60, bandPredictor: true },
+    issb:   { name: 'ISSB Intelligence (Army/Navy/PAF)', realPattern: 'Verbal + non-verbal intelligence under strict time · WAT 100 words · Sentence completion · GTO tasks · Interview', mix: [['issb-intelligence',16],['english',2],['mathematics',2]], minutes: 15, negative: 0, passPercent: 60 },
+    css:    { name: 'CSS / PMS Screening (MPT)', realPattern: 'CSS MPT: 200 MCQs · 200 min · English 50, Ability 60, GK 50, Islamiat 20, Urdu 20 · Pass 33%', mix: [['css-gk',7],['english',5],['issb-intelligence',5],['islamic-studies',2],['urdu',3],['pakistan-kp-gk',3]], minutes: 25, negative: 0, passPercent: 33 },
+    kppsc:  { name: 'KPPSC / PPSC One-Paper', realPattern: '100 MCQs · 90 min · GK, Everyday Science, Computer, English, Pakistan Studies · PPSC: -0.25 negative', mix: [['pakistan-kp-gk',5],['everyday-science',4],['computer-it-fpsc',4],['english',4],['css-gk',3]], minutes: 20, negative: 0.25, passPercent: 40 },
+    gat:    { name: 'NTS GAT General', realPattern: '100 MCQs · 120 min · Verbal, Quantitative, Analytical', mix: [['english',7],['mathematics',7],['issb-intelligence',6]], minutes: 20, negative: 0, passPercent: 50 },
+    lat:    { name: 'HEC LAT (Law Admission)', realPattern: '75 MCQs · 100 min · English 20, GK 20, Pak Studies 10, Islamiat 10, Urdu 10, Maths 5 + essay', mix: [['english',5],['css-gk',4],['pakistan-kp-gk',3],['islamic-studies',3],['urdu',3],['mathematics',2]], minutes: 20, negative: 0, passPercent: 50 },
+};
+
+app.get('/api/exams', (req, res) => {
+    res.json({ exams: Object.entries(EXAMS).map(([id, e]) => ({ id, name: e.name, realPattern: e.realPattern, minutes: e.minutes, questions: e.mix.reduce((n, [, c]) => n + c, 0), negative: e.negative, passPercent: e.passPercent })) });
+});
+
+app.post('/api/mock-exam', aiLimiter, (req, res) => {
+    const examId = cleanString(req.body?.exam, 30);
+    const exam = examId && EXAMS[examId];
+    if (!exam) return res.status(400).json({ error: 'Unknown exam. Use GET /api/exams for the list.' });
+    const seed = `${examId}|${Date.now()}`;
+    const questions = [];
+    for (const [cat, count] of exam.mix) {
+        const pool = QUESTION_BANK[cat] || [];
+        seededShuffle(pool, seed + cat).slice(0, count).forEach(q => questions.push({
+            question: q.question, options: q.options, correctAnswerIndex: q.correctAnswerIndex,
+            explanation: q.explanation || '', technicalInsight: q.technicalInsight || '', category: cat,
+        }));
+    }
+    if (!questions.length) return res.status(503).json({ error: 'Question bank unavailable.' });
+    res.json({
+        exam: examId, name: exam.name, realPattern: exam.realPattern,
+        minutes: exam.minutes, negative: exam.negative, passPercent: exam.passPercent,
+        bandPredictor: Boolean(exam.bandPredictor),
+        questions: seededShuffle(questions, seed + 'order'),
+        source: 'offline-bank',
+    });
+});
+
 // ---------------------------------------------------------------------------
 // Static files — allowlist only. Server code, package files, .env and
 // node_modules are NEVER served.
@@ -421,7 +504,7 @@ If concluding: { "status": "complete", "message": "Summary of assessment", "reco
 const PUBLIC_DIRS = ['/global', '/modules', '/pages', '/services', '/assets', '/themes', '/data'];
 const PUBLIC_FILES = new Set(['/index.html', '/index.js', '/constants.js', '/manifest.json', '/sw.js', '/robots.txt', '/sitemap.xml']);
 
-const pages = ['topics', 'library', 'history', 'leaderboard', 'profile', 'aural', 'settings', 'level', 'report', 'study', 'game', 'interview'];
+const pages = ['topics', 'library', 'history', 'leaderboard', 'profile', 'aural', 'settings', 'level', 'report', 'study', 'game', 'interview', 'mock'];
 pages.forEach(page => {
     app.get(`/${page}`, (req, res) => res.sendFile(path.join(__dirname, `pages/${page}.html`)));
 });

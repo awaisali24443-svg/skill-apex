@@ -68,6 +68,23 @@ try {
         const r = await fetch(BASE + p);
         check(`blocked ${p}`, r.status === 404, `got ${r.status}`);
     }
+
+    const examsRes = await fetch(BASE + '/api/exams');
+    const examsData = await examsRes.json();
+    check('exams list has 8 Pakistan tests', examsData.exams?.length === 8, `got ${examsData.exams?.length}`);
+    for (const examId of ['mdcat','etea','ielts','issb','css','kppsc','gat','lat']) {
+        const { status, data } = await post('/api/mock-exam', { exam: examId });
+        check(`mock exam: ${examId}`, status === 200 && data.questions.length >= 15 && data.minutes > 0 &&
+            data.questions.every(q => q.options.length === 4 && q.category));
+    }
+    check('unknown exam -> 400', (await post('/api/mock-exam', { exam: 'nope' })).status === 400);
+    for (const [topic, cat] of [['IELTS English','ielts'],['ISSB Intelligence','issb-intelligence'],['CSS / PMS General Knowledge','css-gk'],['Urdu','urdu']]) {
+        const { status, data } = await post('/api/generate-level-questions', { topic, level: 2 });
+        check(`offline questions: ${topic}`, status === 200 && data.category === cat && data.questions.length === 5);
+    }
+    const mockPage = await fetch(BASE + '/mock');
+    check('page /mock 200', mockPage.status === 200);
+    check('voice-token without key -> 503 honest', (await post('/api/voice-token', {})).status === 503);
 } finally {
     server.kill();
 }

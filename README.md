@@ -10,11 +10,16 @@ earn XP, keep your streak, and compete on the leaderboard.
 
 - **Never dead.** With a Gemini API key it generates fresh AI questions.
   Without a key, without internet, during load-shedding on a phone —
-  a built-in bank of **120 verified questions** serves real quizzes
+  a built-in bank of **205 verified questions** serves real quizzes
   instantly. Every feature has an offline path.
 - **KPK-first tracks:** Computer Science (BS CS), Biology & Chemistry
-  (MDCAT), Physics & Mathematics (ETEA / board), English,
+  (MDCAT), Physics & Mathematics (ETEA / board), English, IELTS,
+  ISSB Intelligence (Army/Navy/PAF), CSS/PMS GK, Urdu,
   Pakistan & KP General Knowledge (KPPSC), Islamic Studies, Cybersecurity.
+- **Mock Exams:** timed, pattern-accurate mini-mocks for Pakistan's
+  biggest tests — MDCAT, ETEA, IELTS (band predictor), ISSB, CSS/PMS,
+  KPPSC/PPSC (negative marking), NTS GAT, HEC LAT — with subject
+  breakdown, weak-area advice and a downloadable certificate.
 - **Calibration interview** places you at the right starting level.
 - **Teaches, not just tests:** every answer shows the correct option,
   why it is correct, and an extra insight. Mistakes can be saved to the
@@ -32,7 +37,7 @@ Prerequisites: Node.js 18+
 ```bash
 npm install
 npm start          # http://localhost:3000
-npm test           # 33 smoke tests (offline engine, security, routes)
+npm test           # 49 smoke tests (offline engine, mocks, security, routes)
 ```
 
 Optional AI generation: copy `.env.example` to `.env` and set `API_KEY`
@@ -55,9 +60,9 @@ browser. `HF_API_KEY` enables the Hugging Face fallback.
 
 ## Honest limits
 
-- Live voice tutor (Aural) needs a server-side token broker before it
-  can run safely; until then the app says so instead of faking a
-  connection. Quizzes and calibration work fully offline.
+- Live voice tutor (Aural) runs through a server ephemeral-token
+  broker and needs `API_KEY` set on the server; without it the app
+  says so honestly. Quizzes, mocks and calibration work fully offline.
 - Leaderboard and cloud sync need internet + Firebase; everything else
   works on-device.
 

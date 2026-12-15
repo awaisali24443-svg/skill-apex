@@ -67,7 +67,7 @@ async function startSession() {
         await outputAudioContext.resume();
 
         const client = await getAIClient();
-        if (!client) throw new Error("API Key configuration missing.");
+        if (!client) { updateUI(STATE.ERROR, "VOICE SESSION COULD NOT START — SERVER KEY OR LIMIT ISSUE"); return; }
 
         mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
         

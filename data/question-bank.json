@@ -1574,5 +1574,1122 @@
       "question": "A constant force of 10 N moves an object 5 m in the direction of the force. How much work is done?",
       "technicalInsight": "No work is done by a force perpendicular to the displacement."
     }
+  ],
+  "ielts": [
+    {
+      "question": "Choose the correct article: 'She studies at ___ university in London.'",
+      "options": [
+        "an",
+        "a",
+        "the one",
+        "no article needed, but 'an' is also correct"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'University' begins with a /ju:/ consonant sound, so it takes 'a', not 'an'.",
+      "technicalInsight": "IELTS trap: choose a/an by sound, not spelling — a university, an hour.",
+      "difficulty": 1
+    },
+    {
+      "question": "Complete the third conditional: 'If I had known about the traffic, I ___ earlier.'",
+      "options": [
+        "leave",
+        "will leave",
+        "would leave",
+        "would have left"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Third conditional (past unreal) uses If + past perfect, would have + past participle.",
+      "technicalInsight": "Band 7 writers use conditionals accurately to discuss hypothetical past events.",
+      "difficulty": 2
+    },
+    {
+      "question": "Choose the correct passive form: 'The report ___ already ___.'",
+      "options": [
+        "has / been submitted",
+        "is / submit",
+        "have / submitted",
+        "was / submit"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Present perfect passive is has/have + been + past participle: has been submitted.",
+      "technicalInsight": "Passive voice is common in IELTS academic writing for processes.",
+      "difficulty": 2
+    },
+    {
+      "question": "Complete with the correct relative pronoun: 'The student ___ essay won the prize is from Peshawar.'",
+      "options": [
+        "who",
+        "which",
+        "whose",
+        "whom"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'Whose' shows possession — the essay belongs to the student.",
+      "technicalInsight": "Whose = possession; who = subject; whom = object.",
+      "difficulty": 1
+    },
+    {
+      "question": "In academic writing, 'significant' most nearly means:",
+      "options": [
+        "temporary",
+        "tiny",
+        "considerable / important",
+        "secret"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "A significant increase is a large or important increase.",
+      "technicalInsight": "Replace 'big/very big' with 'significant/substantial' for a higher band.",
+      "difficulty": 1
+    },
+    {
+      "question": "Choose the natural collocation: 'The committee must ___ a decision today.'",
+      "options": [
+        "make",
+        "take out",
+        "create up",
+        "do"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The fixed collocation is 'make a decision'.",
+      "technicalInsight": "Collocations (make a decision, do research) raise Lexical Resource scores.",
+      "difficulty": 1
+    },
+    {
+      "question": "Choose the correct sentence (concession):",
+      "options": [
+        "Despite of being tired, he finished the essay.",
+        "Despite tired, he finished the essay.",
+        "Despite he was tired, he finished the essay.",
+        "Despite being tired, he finished the essay."
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "'Despite' is followed by a noun or -ing form, never a full clause or 'of'.",
+      "technicalInsight": "Although + clause; despite/in spite of + noun/-ing.",
+      "difficulty": 2
+    },
+    {
+      "question": "Complete: 'Online courses are often ___ than traditional classes.'",
+      "options": [
+        "more cheap",
+        "cheaper",
+        "more cheaper",
+        "cheapest"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Short adjectives take -er + than: cheaper than. 'More cheaper' is a double comparative.",
+      "technicalInsight": "Never combine 'more' with an -er comparative.",
+      "difficulty": 1
+    },
+    {
+      "question": "Report the speech: He said, 'I am busy.' → He said that he ___ busy.",
+      "options": [
+        "was",
+        "will be",
+        "be",
+        "is"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "In reported speech the present tense usually shifts back: am → was.",
+      "technicalInsight": "Backshift: present simple → past simple in reported speech.",
+      "difficulty": 2
+    },
+    {
+      "question": "'Inevitable' most nearly means:",
+      "options": [
+        "avoidable",
+        "uncertain",
+        "unavoidable",
+        "unimportant"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Something inevitable cannot be avoided; it is certain to happen.",
+      "technicalInsight": "Common IELTS phrase: 'change is inevitable'.",
+      "difficulty": 2
+    },
+    {
+      "question": "Reading: 'After the library extended its opening hours to midnight, seat occupancy rose by 40%.' What can be inferred?",
+      "options": [
+        "Students disliked the new hours.",
+        "There was unmet demand for late-night study space.",
+        "The library hired more staff.",
+        "Midnight is the busiest hour."
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "A 40% rise after longer hours shows students wanted the extra time.",
+      "technicalInsight": "Inference answers must be supported by the text, not just possible.",
+      "difficulty": 3
+    },
+    {
+      "question": "Complete with the correct word form: 'The country experienced rapid ___ growth last year.'",
+      "options": [
+        "economical",
+        "economics",
+        "economy",
+        "economic"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "An adjective is needed before 'growth': economic growth.",
+      "technicalInsight": "Economic = relating to the economy; economical = saving money.",
+      "difficulty": 2
+    },
+    {
+      "question": "Complete: 'Your success depends ___ how much you practise.'",
+      "options": [
+        "from",
+        "in",
+        "at",
+        "on"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The verb 'depend' is followed by 'on'.",
+      "technicalInsight": "Learn verbs with their prepositions: depend on, consist of, result in.",
+      "difficulty": 1
+    },
+    {
+      "question": "Complete the deduction: 'He ___ have been tired after such a long journey.' (certain conclusion)",
+      "options": [
+        "should to",
+        "must",
+        "can",
+        "will to"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Must have + past participle' expresses a certain deduction about the past.",
+      "technicalInsight": "Must have = certain; might have = possible; can't have = impossible.",
+      "difficulty": 3
+    },
+    {
+      "question": "'Approximately' most nearly means:",
+      "options": [
+        "recently",
+        "exactly",
+        "roughly",
+        "rarely"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Approximately means roughly / about, used with numbers in Task 1.",
+      "technicalInsight": "Task 1: 'approximately 40%', 'roughly two-fifths'.",
+      "difficulty": 1
+    },
+    {
+      "question": "Choose the natural collocation: 'The match was cancelled because of ___ rain.'",
+      "options": [
+        "heavy",
+        "big",
+        "hard",
+        "strong"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Rain is described as 'heavy rain' in natural English.",
+      "technicalInsight": "Heavy rain/traffic, strong wind/coffee — collocations differ.",
+      "difficulty": 2
+    },
+    {
+      "question": "Choose the correct sentence (subject-verb agreement):",
+      "options": [
+        "The number of students were increase.",
+        "The number of students are increasing.",
+        "The number of students is increasing.",
+        "The number of students be increasing."
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'The number of...' is singular, so it takes 'is'.",
+      "technicalInsight": "Contrast: 'A number of students are...' (plural).",
+      "difficulty": 3
+    },
+    {
+      "question": "'Reluctant' most nearly means:",
+      "options": [
+        "confident",
+        "careless",
+        "eager",
+        "unwilling"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "A reluctant person is unwilling or hesitant to do something.",
+      "technicalInsight": "Phrase: 'reluctant to change' is common in IELTS topics.",
+      "difficulty": 2
+    },
+    {
+      "question": "Complete the mixed conditional: 'If she had saved money last year, she ___ rich now.'",
+      "options": [
+        "will be",
+        "would be",
+        "would have been yesterday",
+        "is being"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Past condition with present result: If + past perfect, would + base verb.",
+      "technicalInsight": "Mixed conditionals show Band 7.5+ grammatical range.",
+      "difficulty": 3
+    },
+    {
+      "question": "'Consequently' is used to show:",
+      "options": [
+        "a result",
+        "a time sequence only",
+        "contrast",
+        "an example"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Consequently' means 'as a result' and links cause to effect.",
+      "technicalInsight": "Result linkers: consequently, therefore, as a result, thus.",
+      "difficulty": 1
+    }
+  ],
+  "issb-intelligence": [
+    {
+      "question": "Book is to Pages as Wall is to ___",
+      "options": [
+        "Room",
+        "Bricks",
+        "Paint",
+        "House"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "A book is made of pages; a wall is made of bricks.",
+      "technicalInsight": "Analogy type: whole → parts it is made of.",
+      "difficulty": 1
+    },
+    {
+      "question": "Find the odd one out: Apple, Mango, Banana, Potato",
+      "options": [
+        "Apple",
+        "Mango",
+        "Banana",
+        "Potato"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Apple, mango and banana are fruits; potato is a vegetable (tuber).",
+      "technicalInsight": "Odd-one-out: find the category three items share.",
+      "difficulty": 1
+    },
+    {
+      "question": "Complete the series: 2, 6, 12, 20, 30, ___",
+      "options": [
+        "42",
+        "44",
+        "36",
+        "40"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Differences are 4, 6, 8, 10, so the next difference is 12: 30 + 12 = 42.",
+      "technicalInsight": "Check differences first — they often increase by a fixed amount.",
+      "difficulty": 2
+    },
+    {
+      "question": "Complete the letter series: A, C, E, G, ___",
+      "options": [
+        "K",
+        "H",
+        "I",
+        "J"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Letters increase by 2 each time: A(1), C(3), E(5), G(7), I(9).",
+      "technicalInsight": "Convert letters to numbers (A=1...Z=26) to see the pattern.",
+      "difficulty": 1
+    },
+    {
+      "question": "If CAT is coded as 3120 (letter positions), DOG is coded as ___",
+      "options": [
+        "5157",
+        "4127",
+        "4157",
+        "4147"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "C=3, A=1, T=20. So D=4, O=15, G=7 → 4157.",
+      "technicalInsight": "Position codes: memorise A=1, E=5, J=10, O=15, T=20, Z=26.",
+      "difficulty": 2
+    },
+    {
+      "question": "A is the brother of B. B is the mother of C. How is A related to C?",
+      "options": [
+        "Maternal uncle",
+        "Grandfather",
+        "Father",
+        "Paternal uncle"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "A is the brother of C's mother, so A is C's maternal uncle.",
+      "technicalInsight": "Draw a quick family tree for blood-relation questions.",
+      "difficulty": 2
+    },
+    {
+      "question": "A man faces north. He turns right, then turns right again. Which direction does he face now?",
+      "options": [
+        "East",
+        "West",
+        "North",
+        "South"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "North → right turn → east → right turn → south.",
+      "technicalInsight": "Right turn = clockwise 90°; left turn = anticlockwise 90°.",
+      "difficulty": 1
+    },
+    {
+      "question": "Complete the series: 5, 10, 20, 40, ___",
+      "options": [
+        "70",
+        "80",
+        "100",
+        "60"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Each term doubles: 40 × 2 = 80.",
+      "technicalInsight": "Ratios reveal multiplication patterns faster than differences.",
+      "difficulty": 1
+    },
+    {
+      "question": "Find the odd one out: 9, 16, 25, 36, 48",
+      "options": [
+        "48",
+        "9",
+        "25",
+        "36"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "9, 16, 25 and 36 are perfect squares (3², 4², 5², 6²); 48 is not.",
+      "technicalInsight": "Know squares up to 20² and cubes up to 10³ by heart.",
+      "difficulty": 2
+    },
+    {
+      "question": "Doctor is to Hospital as Teacher is to ___",
+      "options": [
+        "Student",
+        "Book",
+        "School",
+        "Exam"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "A doctor works in a hospital; a teacher works in a school.",
+      "technicalInsight": "Analogy type: person → workplace.",
+      "difficulty": 1
+    },
+    {
+      "question": "If WATER is coded as XBUFS (each letter shifted +1), FIRE is coded as ___",
+      "options": [
+        "FJQD",
+        "GJSF",
+        "GJTF",
+        "HJSF"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "F→G, I→J, R→S, E→F gives GJSF.",
+      "technicalInsight": "Shift codes are the most common ISSB coding type.",
+      "difficulty": 2
+    },
+    {
+      "question": "Complete the series: 1, 4, 9, 16, 25, ___",
+      "options": [
+        "49",
+        "30",
+        "32",
+        "36"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "These are squares: 1², 2², 3², 4², 5², so next is 6² = 36.",
+      "technicalInsight": "Square series appear in almost every intelligence test.",
+      "difficulty": 1
+    },
+    {
+      "question": "All roses are flowers. Some flowers fade quickly. Which conclusion is definitely true?",
+      "options": [
+        "No flower fades quickly.",
+        "All roses fade quickly.",
+        "Some roses fade quickly.",
+        "Roses are flowers."
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Only 'roses are flowers' follows certainly; the fading flowers may not be roses.",
+      "technicalInsight": "In syllogisms, 'some' never proves a conclusion about a specific group.",
+      "difficulty": 3
+    },
+    {
+      "question": "Complete the letter series: Z, X, V, T, ___",
+      "options": [
+        "S",
+        "R",
+        "Q",
+        "P"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Letters decrease by 2: Z(26), X(24), V(22), T(20), R(18).",
+      "technicalInsight": "Backward series use the same step logic in reverse.",
+      "difficulty": 2
+    },
+    {
+      "question": "Complete the series: 3, 9, 27, 81, ___",
+      "options": [
+        "108",
+        "162",
+        "243",
+        "324"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Each term is multiplied by 3: 81 × 3 = 243.",
+      "technicalInsight": "Powers of 3: 3, 9, 27, 81, 243, 729.",
+      "difficulty": 2
+    },
+    {
+      "question": "Find the odd one out: Triangle, Square, Rectangle, Circle",
+      "options": [
+        "Circle",
+        "Triangle",
+        "Square",
+        "Rectangle"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Triangle, square and rectangle are polygons with straight sides; a circle has none.",
+      "technicalInsight": "Shape questions test sides, angles and curves.",
+      "difficulty": 1
+    },
+    {
+      "question": "The father of my mother is my ___",
+      "options": [
+        "Father-in-law",
+        "Paternal grandfather",
+        "Maternal grandfather",
+        "Uncle"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Mother's father is the maternal grandfather.",
+      "technicalInsight": "Maternal = mother's side; paternal = father's side.",
+      "difficulty": 1
+    },
+    {
+      "question": "A man walks 3 km east, then 4 km north. How far is he from his starting point (straight line)?",
+      "options": [
+        "7 km",
+        "12 km",
+        "1 km",
+        "5 km"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "By Pythagoras: √(3² + 4²) = √(9+16) = √25 = 5 km.",
+      "technicalInsight": "The 3-4-5 triangle is a favourite in direction tests.",
+      "difficulty": 3
+    },
+    {
+      "question": "Pen is to Write as Knife is to ___",
+      "options": [
+        "Sharp",
+        "Cut",
+        "Kitchen",
+        "Steel"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "A pen is used to write; a knife is used to cut.",
+      "technicalInsight": "Analogy type: tool → its function.",
+      "difficulty": 1
+    },
+    {
+      "question": "Complete the series: 2, 3, 5, 8, 13, ___",
+      "options": [
+        "21",
+        "26",
+        "18",
+        "20"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Each term is the sum of the previous two: 8 + 13 = 21 (Fibonacci pattern).",
+      "technicalInsight": "If differences match earlier terms, suspect Fibonacci.",
+      "difficulty": 3
+    }
+  ],
+  "css-gk": [
+    {
+      "question": "Pakistan's current Constitution was adopted in which year?",
+      "options": [
+        "1962",
+        "1973",
+        "1985",
+        "1956"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "The present Constitution of Pakistan was adopted in 1973.",
+      "technicalInsight": "Constitutions: 1956 (first), 1962 (second), 1973 (current).",
+      "difficulty": 1
+    },
+    {
+      "question": "Who was the first Prime Minister of Pakistan?",
+      "options": [
+        "Khawaja Nazimuddin",
+        "Iskander Mirza",
+        "Muhammad Ali Jinnah",
+        "Liaquat Ali Khan"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Liaquat Ali Khan served as Pakistan's first Prime Minister (1947–1951).",
+      "technicalInsight": "Jinnah was first Governor-General; Liaquat was first PM.",
+      "difficulty": 1
+    },
+    {
+      "question": "The Indus River originates near which region?",
+      "options": [
+        "Lake Mansarovar in Tibet",
+        "Hindu Kush",
+        "Pamir Knot",
+        "Karakoram glaciers only"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "The Indus rises near Lake Mansarovar in Tibet and flows through Pakistan to the Arabian Sea.",
+      "technicalInsight": "Indus length is about 3,180 km — Pakistan's lifeline.",
+      "difficulty": 2
+    },
+    {
+      "question": "Which is Pakistan's largest province by area?",
+      "options": [
+        "Sindh",
+        "Khyber Pakhtunkhwa",
+        "Balochistan",
+        "Punjab"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Balochistan is the largest province by area; Punjab is largest by population.",
+      "technicalInsight": "Area vs population is a classic CSS trap.",
+      "difficulty": 1
+    },
+    {
+      "question": "K2, the world's second-highest mountain, is located in which range?",
+      "options": [
+        "Himalayas",
+        "Hindu Kush",
+        "Karakoram",
+        "Sulaiman Range"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "K2 (8,611 m) lies in the Karakoram range.",
+      "technicalInsight": "Nanga Parbat is in the Himalayas; Tirich Mir in the Hindu Kush.",
+      "difficulty": 2
+    },
+    {
+      "question": "The headquarters of the United Nations is in:",
+      "options": [
+        "New York",
+        "Vienna",
+        "The Hague",
+        "Geneva"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "UN Headquarters is in New York City, USA.",
+      "technicalInsight": "ICJ sits in The Hague; many UN agencies are in Geneva/Vienna.",
+      "difficulty": 1
+    },
+    {
+      "question": "The Suez Canal connects the Mediterranean Sea with the:",
+      "options": [
+        "Persian Gulf",
+        "Black Sea",
+        "Caspian Sea",
+        "Red Sea"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The Suez Canal in Egypt links the Mediterranean to the Red Sea.",
+      "technicalInsight": "Panama Canal links Atlantic and Pacific oceans.",
+      "difficulty": 2
+    },
+    {
+      "question": "Pakistan joined the United Nations in:",
+      "options": [
+        "1960",
+        "1947",
+        "1950",
+        "1955"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Pakistan became a UN member on 30 September 1947, weeks after independence.",
+      "technicalInsight": "Pakistan joined SEATO/CENTO later, in 1954–55.",
+      "difficulty": 2
+    },
+    {
+      "question": "The capital of Australia is:",
+      "options": [
+        "Canberra",
+        "Perth",
+        "Sydney",
+        "Melbourne"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Canberra is Australia's capital; Sydney is its largest city.",
+      "technicalInsight": "Capital ≠ largest city: Canberra, Ottawa, Ankara, Islamabad (not Karachi).",
+      "difficulty": 1
+    },
+    {
+      "question": "Which river carries the largest volume of water (greatest discharge) in the world?",
+      "options": [
+        "Mississippi",
+        "Nile",
+        "Amazon",
+        "Yangtze"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The Amazon has by far the greatest discharge of any river.",
+      "technicalInsight": "Nile is generally considered longest; Amazon is largest by flow.",
+      "difficulty": 2
+    },
+    {
+      "question": "The currency of Japan is the:",
+      "options": [
+        "Yuan",
+        "Yen",
+        "Ringgit",
+        "Won"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Japan's currency is the yen; won is Korean, yuan is Chinese.",
+      "technicalInsight": "Currencies are guaranteed one-mark questions in GK papers.",
+      "difficulty": 1
+    },
+    {
+      "question": "The 18th Amendment to Pakistan's Constitution, which devolved powers to provinces, was passed in:",
+      "options": [
+        "2013",
+        "2018",
+        "2008",
+        "2010"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The 18th Amendment (2010) restored parliamentary features and renamed NWFP as Khyber Pakhtunkhwa.",
+      "technicalInsight": "It also removed the President's power to dissolve assemblies (Article 58-2b).",
+      "difficulty": 3
+    },
+    {
+      "question": "The Objectives Resolution, which guides Pakistan's constitutional principles, was passed in:",
+      "options": [
+        "1956",
+        "1973",
+        "1947",
+        "1949"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "The Objectives Resolution was adopted on 12 March 1949.",
+      "technicalInsight": "It later became part of the Constitution as Article 2-A.",
+      "difficulty": 3
+    },
+    {
+      "question": "Gwadar Port is located in which province?",
+      "options": [
+        "Sindh",
+        "Balochistan",
+        "Punjab",
+        "Khyber Pakhtunkhwa"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Gwadar is a deep-sea port in Balochistan, central to CPEC.",
+      "technicalInsight": "Karachi and Port Qasim are in Sindh; Gwadar is in Balochistan.",
+      "difficulty": 1
+    },
+    {
+      "question": "The headquarters of SAARC is located in:",
+      "options": [
+        "Dhaka",
+        "New Delhi",
+        "Kathmandu",
+        "Colombo"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "The SAARC Secretariat is in Kathmandu, Nepal.",
+      "technicalInsight": "SAARC was founded in Dhaka in 1985; its secretariat is in Kathmandu.",
+      "difficulty": 2
+    }
+  ],
+  "everyday-science": [
+    {
+      "question": "The chemical symbol for gold is:",
+      "options": [
+        "Go",
+        "Au",
+        "Ag",
+        "Gd"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Gold's symbol Au comes from its Latin name 'aurum'; Ag is silver.",
+      "technicalInsight": "Latin symbols: Au gold, Ag silver, Fe iron, Pb lead.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which part of the cell is known as its powerhouse?",
+      "options": [
+        "Golgi body",
+        "Nucleus",
+        "Ribosome",
+        "Mitochondrion"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Mitochondria produce most of the cell's energy (ATP).",
+      "technicalInsight": "Nucleus controls the cell; ribosomes make proteins.",
+      "difficulty": 1
+    },
+    {
+      "question": "The speed of light in vacuum is approximately:",
+      "options": [
+        "300,000 km/s",
+        "300 km/s",
+        "3,000 km/s",
+        "30,000 km/s"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Light travels at about 300,000 km per second in vacuum.",
+      "technicalInsight": "Sound is far slower: about 343 m/s in air.",
+      "difficulty": 1
+    },
+    {
+      "question": "The SI unit of force is the:",
+      "options": [
+        "Pascal",
+        "Joule",
+        "Newton",
+        "Watt"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Force is measured in newtons (N); joule is energy, watt is power.",
+      "technicalInsight": "Pressure = pascal; energy/work = joule.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which vitamin is produced in human skin with the help of sunlight?",
+      "options": [
+        "Vitamin B12",
+        "Vitamin C",
+        "Vitamin D",
+        "Vitamin A"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Sunlight enables the skin to synthesise vitamin D, needed for bones.",
+      "technicalInsight": "Vitamin D deficiency can cause rickets in children.",
+      "difficulty": 2
+    },
+    {
+      "question": "Which planet is known as the Red Planet?",
+      "options": [
+        "Mars",
+        "Jupiter",
+        "Mercury",
+        "Venus"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Mars looks red because of iron oxide (rust) on its surface.",
+      "technicalInsight": "Venus is the hottest planet; Jupiter is the largest.",
+      "difficulty": 1
+    },
+    {
+      "question": "At sea level, pure water boils at:",
+      "options": [
+        "110°C",
+        "90°C",
+        "95°C",
+        "100°C"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "At standard atmospheric pressure, water boils at 100°C.",
+      "technicalInsight": "At high altitude water boils below 100°C — relevant in northern KP.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which gas do green plants absorb from the air for photosynthesis?",
+      "options": [
+        "Nitrogen",
+        "Carbon dioxide",
+        "Hydrogen",
+        "Oxygen"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Plants absorb carbon dioxide and release oxygen during photosynthesis.",
+      "technicalInsight": "Photosynthesis: CO₂ + water + sunlight → glucose + oxygen.",
+      "difficulty": 1
+    },
+    {
+      "question": "The telephone is generally credited to:",
+      "options": [
+        "Alexander Graham Bell",
+        "Nikola Tesla",
+        "Guglielmo Marconi",
+        "Thomas Edison"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Alexander Graham Bell is credited with patenting the first practical telephone (1876).",
+      "technicalInsight": "Marconi is associated with radio; Edison with the practical light bulb.",
+      "difficulty": 2
+    },
+    {
+      "question": "A neutral solution has a pH of:",
+      "options": [
+        "0",
+        "1",
+        "7",
+        "14"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "pH 7 is neutral; below 7 is acidic, above 7 is alkaline.",
+      "technicalInsight": "pH scale runs 0–14; lemon juice ≈ 2, soap ≈ 9–10.",
+      "difficulty": 2
+    }
+  ],
+  "computer-it-fpsc": [
+    {
+      "question": "In most programs, the keyboard shortcut Ctrl + C is used to:",
+      "options": [
+        "Cut",
+        "Copy",
+        "Paste",
+        "Close"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Ctrl+C copies the selected item; Ctrl+X cuts and Ctrl+V pastes.",
+      "technicalInsight": "Core trio: Ctrl+X cut, Ctrl+C copy, Ctrl+V paste.",
+      "difficulty": 1
+    },
+    {
+      "question": "CPU stands for:",
+      "options": [
+        "Computer Personal Unit",
+        "Central Program Utility",
+        "Control Processing Utility",
+        "Central Processing Unit"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "CPU is the Central Processing Unit, the brain of the computer.",
+      "technicalInsight": "RAM is memory; CPU is the processor — do not confuse them.",
+      "difficulty": 1
+    },
+    {
+      "question": "The World Wide Web was invented by:",
+      "options": [
+        "Tim Berners-Lee",
+        "Mark Zuckerberg",
+        "Bill Gates",
+        "Steve Jobs"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Tim Berners-Lee invented the Web at CERN in 1989.",
+      "technicalInsight": "Internet (network) came before the Web (pages on it).",
+      "difficulty": 2
+    },
+    {
+      "question": "The smallest unit of data in a computer is the:",
+      "options": [
+        "Nibble",
+        "Byte",
+        "Bit",
+        "Kilobyte"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "A bit (0 or 1) is the smallest unit; 8 bits make one byte.",
+      "technicalInsight": "1 byte = 8 bits; 1 KB ≈ 1,024 bytes.",
+      "difficulty": 1
+    },
+    {
+      "question": "MS Excel is primarily used for:",
+      "options": [
+        "Email",
+        "Presentations",
+        "Spreadsheets and calculations",
+        "Photo editing"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Excel is spreadsheet software for tables, formulas and charts.",
+      "technicalInsight": "Word = documents, PowerPoint = slides, Excel = spreadsheets.",
+      "difficulty": 1
+    },
+    {
+      "question": "URL stands for:",
+      "options": [
+        "Uniform Resource Locator",
+        "Universal Reference Link",
+        "United Resource Library",
+        "Uniform Routing Language"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "A URL is the address of a resource on the web.",
+      "technicalInsight": "HTTP/HTTPS is the protocol part of a URL.",
+      "difficulty": 2
+    },
+    {
+      "question": "Which statement about RAM is correct?",
+      "options": [
+        "It is slower than a hard disk",
+        "It cannot be upgraded",
+        "It stores data permanently",
+        "It is volatile — data is lost when power goes off"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "RAM is temporary, volatile memory cleared when the computer shuts down.",
+      "technicalInsight": "ROM/storage keeps data permanently; RAM does not.",
+      "difficulty": 2
+    },
+    {
+      "question": "The shortcut Ctrl + Z is used to:",
+      "options": [
+        "Redo",
+        "Undo",
+        "Zoom",
+        "Save"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Ctrl+Z undoes the last action; Ctrl+Y usually redoes it.",
+      "technicalInsight": "Ctrl+S save, Ctrl+P print, Ctrl+F find.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which of the following is an input device?",
+      "options": [
+        "Scanner",
+        "Speaker",
+        "Monitor",
+        "Printer"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "A scanner sends data into the computer, so it is an input device.",
+      "technicalInsight": "Monitor, printer and speakers are output devices.",
+      "difficulty": 1
+    },
+    {
+      "question": "One byte consists of how many bits?",
+      "options": [
+        "32",
+        "4",
+        "8",
+        "16"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "One byte = 8 bits.",
+      "technicalInsight": "4 bits = one nibble; 16 bits = one word (classic definition).",
+      "difficulty": 1
+    }
+  ],
+  "urdu": [
+    {
+      "question": "مشہور نظم 'شکوہ' (Shikwa) کے شاعر کون ہیں؟",
+      "options": [
+        "مرزا غالب (Mirza Ghalib)",
+        "علامہ اقبال (Allama Iqbal)",
+        "فیض احمد فیض (Faiz Ahmed Faiz)",
+        "احمد فراز (Ahmed Faraz)"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Shikwa' (1909) and its reply 'Jawab-e-Shikwa' were written by Allama Muhammad Iqbal.",
+      "technicalInsight": "Iqbal is called Shair-e-Mashriq (Poet of the East).",
+      "difficulty": 1
+    },
+    {
+      "question": "مرزا غالب (Mirza Ghalib) کا اصل نام کیا تھا؟",
+      "options": [
+        "محمد اقبال (Muhammad Iqbal)",
+        "الطاف حسین (Altaf Hussain)",
+        "نذیر احمد (Nazir Ahmad)",
+        "اسد اللہ خان (Asadullah Khan)"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Ghalib's real name was Asadullah Khan; 'Ghalib' and 'Asad' were his pen names (takhallus).",
+      "technicalInsight": "Takhallus is the pen name a poet uses in the last couplet (maqta).",
+      "difficulty": 2
+    },
+    {
+      "question": "'مجھ سے پہلی سی محبت میرے محبوب نہ مانگ' (Mujh se pehli si mohabbat...) کس کی نظم ہے؟",
+      "options": [
+        "فیض احمد فیض (Faiz Ahmed Faiz)",
+        "جون ایلیا (Jaun Elia)",
+        "پروین شاکر (Parveen Shakir)",
+        "احمد فراز (Ahmed Faraz)"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "This famous poem is by Faiz Ahmed Faiz, blending romance with social reality.",
+      "technicalInsight": "Faiz's collections include Naqsh-e-Faryadi and Dast-e-Saba.",
+      "difficulty": 2
+    },
+    {
+      "question": "مشہور غزل 'رنجش ہی سہی' (Ranjish hi sahi) کے شاعر کون ہیں؟",
+      "options": [
+        "داغ دہلوی (Dagh Dehlvi)",
+        "حسرت موہانی (Hasrat Mohani)",
+        "احمد فراز (Ahmed Faraz)",
+        "میر تقی میر (Mir Taqi Mir)"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'Ranjish hi sahi, dil hi dukhane ke liye aa' is Ahmed Faraz's celebrated ghazal.",
+      "technicalInsight": "Faraz also wrote the famous line 'Ab ke hum bichhde to shayad kabhi khwabon mein milein'.",
+      "difficulty": 2
+    },
+    {
+      "question": "اردو قواعد میں 'اسم' (Ism) کسے کہتے ہیں؟",
+      "options": [
+        "صفت بیان کرنے والے لفظ کو (a describing word)",
+        "کام کرنے والے لفظ کو (a word showing action)",
+        "کسی شخص، جگہ یا چیز کے نام کو (name of a person, place or thing)",
+        "دو لفظوں کو جوڑنے والے لفظ کو (a joining word)"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Ism is a noun — the name of a person, place, thing or quality.",
+      "technicalInsight": "Three basic parts: Ism (noun), Fail (verb), Harf (particle).",
+      "difficulty": 1
+    },
+    {
+      "question": "'فعل' (Fail) سے کیا مراد ہے؟",
+      "options": [
+        "کام یا حرکت ظاہر کرنے والا لفظ (a word showing action)",
+        "حرفِ جار (a preposition)",
+        "ضمیر (a pronoun)",
+        "نام (a name)"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Fail is a verb — it shows an action and its time, e.g. 'khaaya' (ate).",
+      "technicalInsight": "Fail ki teen aqsaam: maazi (past), haal (present), mustaqbil (future).",
+      "difficulty": 1
+    },
+    {
+      "question": "'حرف' (Harf) کی درست تعریف کون سی ہے؟",
+      "options": [
+        "وہ لفظ جو ہمیشہ جملے کے شروع میں آئے",
+        "وہ لفظ جو صرف شاعری میں استعمال ہو",
+        "وہ لفظ جو کسی کا نام ہو",
+        "وہ لفظ جو نہ اسم ہو نہ فعل، مگر معنی جوڑنے میں مدد دے (neither noun nor verb; helps connect meaning)"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Harf is a particle (e.g. ne, ko, se, mein) that is neither noun nor verb but completes meaning.",
+      "technicalInsight": "Examples: 'ne', 'ko', 'se', 'par', 'mein' are huroof-e-jaar.",
+      "difficulty": 3
+    },
+    {
+      "question": "علامہ اقبال (Allama Iqbal) کہاں پیدا ہوئے؟",
+      "options": [
+        "لاہور (Lahore)",
+        "سیالکوٹ (Sialkot)",
+        "دہلی (Delhi)",
+        "کراچی (Karachi)"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Iqbal was born in Sialkot on 9 November 1877.",
+      "technicalInsight": "9 November is celebrated as Iqbal Day in Pakistan.",
+      "difficulty": 1
+    },
+    {
+      "question": "مرزا غالب (Mirza Ghalib) کہاں پیدا ہوئے؟",
+      "options": [
+        "آگرہ (Agra)",
+        "حیدرآباد (Hyderabad)",
+        "دہلی (Delhi)",
+        "لکھنؤ (Lucknow)"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "Ghalib was born in Agra in 1797 and later settled in Delhi.",
+      "technicalInsight": "Ghalib is buried in Delhi, near the Nizamuddin shrine area.",
+      "difficulty": 2
+    },
+    {
+      "question": "'بانگِ درا' (Bang-e-Dara) کس شاعر کا شعری مجموعہ ہے؟",
+      "options": [
+        "مرزا غالب (Mirza Ghalib)",
+        "الطاف حسین حالی (Altaf Hussain Hali)",
+        "علامہ اقبال (Allama Iqbal)",
+        "فیض احمد فیض (Faiz Ahmed Faiz)"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Bang-e-Dara (1924) is Iqbal's first Urdu poetry collection.",
+      "technicalInsight": "Iqbal's other Urdu collections: Bal-e-Jibril and Zarb-e-Kaleem.",
+      "difficulty": 2
+    }
   ]
 }
