@@ -1,13 +1,13 @@
-
 {
   "name": "skill-apex-web",
-  "version": "3.8.4",
-  "description": "An AI-powered learning journey application using vanilla JavaScript and the Gemini API.",
+  "version": "4.0.0",
+  "description": "Skill Apex \u2014 AI knowledge tester for KPK/Pakistan students. Gamified journeys, MDCAT/ETEA/board/KPPSC tracks, works fully offline with a built-in question bank; Gemini AI when a server key is configured.",
   "main": "server.js",
   "type": "module",
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
+    "test": "node tests/smoke.mjs",
     "build": "echo \"Build complete. Static assets are ready for deployment.\""
   },
   "author": "AI Engineer",
@@ -18,5 +18,8 @@
     "express": "^4.19.2",
     "express-rate-limit": "^7.3.1",
     "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
   }
 }

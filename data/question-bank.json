@@ -1,0 +1,1578 @@
+{
+  "biology": [
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Mitochondria produce most of the cell's ATP through aerobic respiration.",
+      "options": [
+        "Golgi apparatus",
+        "Nucleus",
+        "Ribosome",
+        "Mitochondrion"
+      ],
+      "question": "Which organelle is known as the powerhouse of the cell?",
+      "technicalInsight": "Mitochondria have their own small circular DNA."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "In DNA, A pairs with T and G pairs with C.",
+      "options": [
+        "Thymine",
+        "Cytosine",
+        "Uracil",
+        "Guanine"
+      ],
+      "question": "In DNA, adenine (A) pairs with which base?",
+      "technicalInsight": "In RNA, uracil replaces thymine and pairs with adenine."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Ribosomes translate messenger RNA into proteins.",
+      "options": [
+        "Storing DNA",
+        "Photosynthesis",
+        "Protein synthesis",
+        "Cell division"
+      ],
+      "question": "What is the main function of ribosomes?",
+      "technicalInsight": "Ribosomes are found free in the cytoplasm and on the rough endoplasmic reticulum."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Chloroplasts contain chlorophyll, which captures light energy for photosynthesis.",
+      "options": [
+        "Mitochondrion",
+        "Vacuole",
+        "Nucleus",
+        "Chloroplast"
+      ],
+      "question": "Photosynthesis in plant cells takes place in the:",
+      "technicalInsight": "The overall equation is 6CO2 + 6H2O -> C6H12O6 + 6O2 in sunlight."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Human body cells contain 46 chromosomes in 23 pairs.",
+      "options": [
+        "48",
+        "23",
+        "44",
+        "46"
+      ],
+      "question": "How many chromosomes are in a normal human somatic (body) cell?",
+      "technicalInsight": "Human gametes contain 23 chromosomes, half the body-cell number."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Beta cells in the islets of Langerhans in the pancreas secrete insulin.",
+      "options": [
+        "Beta cells of the pancreas",
+        "Cells of the liver",
+        "Alpha cells of the pancreas",
+        "Cells of the kidney"
+      ],
+      "question": "Insulin is secreted by which cells?",
+      "technicalInsight": "Insulin lowers blood glucose by promoting its uptake into cells."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Mature human red blood cells lose their nucleus, leaving more room for haemoglobin.",
+      "options": [
+        "Contain chloroplasts",
+        "Have no nucleus",
+        "Cannot carry oxygen",
+        "Have two nuclei"
+      ],
+      "question": "Mature human red blood cells are unusual because they:",
+      "technicalInsight": "Haemoglobin carries oxygen from the lungs to body tissues."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Transcription produces an mRNA copy of a gene.",
+      "options": [
+        "Replication",
+        "Transcription",
+        "Translation",
+        "Mutation"
+      ],
+      "question": "The process of copying DNA into messenger RNA is called:",
+      "technicalInsight": "Translation is the next step, where ribosomes build protein from mRNA."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A dominant allele shows its effect in both homozygous and heterozygous individuals.",
+      "options": [
+        "Is expressed even when only one copy is present",
+        "Is always harmful",
+        "Never passes to offspring",
+        "Only appears in males"
+      ],
+      "question": "A dominant allele is one that:",
+      "technicalInsight": "A recessive allele is expressed only when two copies are present."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Each kidney contains about a million nephrons that filter blood and form urine.",
+      "options": [
+        "Liver",
+        "Kidney",
+        "Heart",
+        "Lung"
+      ],
+      "question": "The nephron is the functional unit of which organ?",
+      "technicalInsight": "Filtration begins in the glomerulus inside Bowman's capsule."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Xylem carries water and dissolved minerals from roots to the rest of the plant.",
+      "options": [
+        "Water and minerals upward from roots",
+        "Pollen to flowers",
+        "Food from leaves to roots",
+        "Oxygen to leaves only"
+      ],
+      "question": "In plants, xylem tissue mainly transports:",
+      "technicalInsight": "Phloem transports sugars made in photosynthesis to other plant parts."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Vaccines train the immune system so it responds faster if the real pathogen arrives.",
+      "options": [
+        "Increasing body temperature permanently",
+        "Killing all bacteria directly",
+        "Stimulating immune memory",
+        "Replacing white blood cells"
+      ],
+      "question": "Vaccines protect the body mainly by:",
+      "technicalInsight": "Memory cells can remain in the body for years after vaccination."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Meiosis halves the chromosome number to produce haploid gametes.",
+      "options": [
+        "Identical body cells",
+        "Red blood cells only",
+        "Gametes with half the chromosome number",
+        "Cells with double chromosomes"
+      ],
+      "question": "Meiosis is the cell division that produces:",
+      "technicalInsight": "Crossing over during meiosis increases genetic variation."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Enzymes lower the activation energy needed for a reaction to proceed.",
+      "options": [
+        "Changing the products formed",
+        "Being consumed in the reaction",
+        "Lowering the activation energy",
+        "Raising the activation energy"
+      ],
+      "question": "Enzymes speed up reactions by:",
+      "technicalInsight": "Enzymes are specific to their substrates and are not used up."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Alveoli are tiny air sacs with thin walls where oxygen and carbon dioxide are exchanged.",
+      "options": [
+        "Trachea",
+        "Alveoli",
+        "Bronchi",
+        "Diaphragm"
+      ],
+      "question": "Gas exchange in human lungs takes place in the:",
+      "technicalInsight": "Millions of alveoli give the lungs a very large surface area."
+    }
+  ],
+  "chemistry": [
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 1,
+      "explanation": "The subscript 2 after H shows there are two hydrogen atoms.",
+      "options": [
+        "3",
+        "1",
+        "2",
+        "4"
+      ],
+      "question": "How many hydrogen atoms are in one molecule of water, H2O?",
+      "technicalInsight": "Water's bent shape makes it a polar molecule."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Atomic number is defined by the number of protons in the nucleus.",
+      "options": [
+        "Neutrons",
+        "Protons",
+        "Isotopes",
+        "Electrons plus neutrons"
+      ],
+      "question": "The atomic number of an element equals the number of:",
+      "technicalInsight": "In a neutral atom, the number of electrons equals the number of protons."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "At 25 degrees Celsius, pure water has pH 7, which is neutral.",
+      "options": [
+        "1",
+        "7",
+        "0",
+        "14"
+      ],
+      "question": "What is the pH of a neutral solution at 25 degrees Celsius?",
+      "technicalInsight": "Each pH unit represents a tenfold change in hydrogen ion concentration."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Sodium's symbol Na comes from its Latin name, natrium.",
+      "options": [
+        "Sn",
+        "S",
+        "Na",
+        "So"
+      ],
+      "question": "What is the chemical symbol for sodium?",
+      "technicalInsight": "S is sulfur and Sn is tin."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "In a covalent bond, atoms share pairs of electrons.",
+      "options": [
+        "Sharing of electrons",
+        "Sharing of protons",
+        "Attraction between ions only",
+        "Transfer of electrons"
+      ],
+      "question": "A covalent bond is formed by:",
+      "technicalInsight": "Ionic bonds form when electrons are transferred from one atom to another."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Molar mass = 12 + (2 x 16) = 44 g/mol.",
+      "options": [
+        "44 g/mol",
+        "56 g/mol",
+        "28 g/mol",
+        "32 g/mol"
+      ],
+      "question": "What is the molar mass of carbon dioxide, CO2? (C = 12, O = 16)",
+      "technicalInsight": "One mole of CO2 contains Avogadro's number of molecules."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 3,
+      "explanation": "A Bronsted-Lowry acid donates a proton (H+) to a base.",
+      "options": [
+        "Produces hydroxide ions",
+        "Donates electrons only",
+        "Accepts protons",
+        "Donates protons"
+      ],
+      "question": "According to the Bronsted-Lowry theory, an acid is a substance that:",
+      "technicalInsight": "After donating a proton, an acid becomes its conjugate base."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Saturated alkanes follow the general formula CnH2n+2.",
+      "options": [
+        "CnH2n-2",
+        "CnH2n+2",
+        "CnH2n",
+        "CnHn"
+      ],
+      "question": "What is the general formula of alkanes?",
+      "technicalInsight": "Alkenes follow CnH2n because they contain one carbon-carbon double bond."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Oxidation is the loss of electrons; reduction is the gain of electrons.",
+      "options": [
+        "Gain of protons",
+        "Loss of neutrons",
+        "Loss of electrons",
+        "Gain of electrons"
+      ],
+      "question": "Oxidation is best defined as:",
+      "technicalInsight": "Remember OIL RIG: Oxidation Is Loss, Reduction Is Gain."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "One mole contains about 6.022 x 10^23 particles.",
+      "options": [
+        "6.022 x 10^23",
+        "3.00 x 10^8",
+        "9.11 x 10^-31",
+        "1.602 x 10^-19"
+      ],
+      "question": "What is Avogadro's number, approximately?",
+      "technicalInsight": "1.602 x 10^-19 coulombs is the charge of one electron."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Na+ and Cl- ions attract each other electrostatically in an ionic lattice.",
+      "options": [
+        "Metallic bonds",
+        "Hydrogen bonds",
+        "Covalent bonds",
+        "Ionic bonds"
+      ],
+      "question": "Sodium chloride, NaCl, is held together mainly by:",
+      "technicalInsight": "Molten or dissolved NaCl conducts electricity because its ions can move."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 1,
+      "explanation": "A neutral atom has equal protons and electrons, so neon has 10 electrons.",
+      "options": [
+        "8",
+        "12",
+        "20",
+        "10"
+      ],
+      "question": "A neutral atom of neon has atomic number 10. How many electrons does it have?",
+      "technicalInsight": "Neon's full outer shell makes it very unreactive."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Alcohols contain the hydroxyl group, -OH.",
+      "options": [
+        "-NH2",
+        "-COOH",
+        "-OH",
+        "-CHO"
+      ],
+      "question": "Which functional group is present in alcohols?",
+      "technicalInsight": "-COOH is the carboxylic acid group found in vinegar's acetic acid."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Isotopes differ in neutron number, so their mass numbers differ.",
+      "options": [
+        "Neutrons",
+        "Protons",
+        "Electrons in a neutral atom",
+        "Energy levels only"
+      ],
+      "question": "Isotopes of an element have the same number of protons but different numbers of:",
+      "technicalInsight": "Carbon-12 and carbon-14 are isotopes of carbon."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Endothermic reactions take in heat, so the surroundings get cooler.",
+      "options": [
+        "Produces light only",
+        "Absorbs heat from the surroundings",
+        "Needs no energy at all",
+        "Releases heat to the surroundings"
+      ],
+      "question": "An endothermic reaction is one that:",
+      "technicalInsight": "Photosynthesis is an endothermic process powered by sunlight."
+    }
+  ],
+  "computer-science": [
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 1,
+      "explanation": "1010 in binary equals 8 + 0 + 2 + 0 = 10.",
+      "options": [
+        "8",
+        "12",
+        "14",
+        "10"
+      ],
+      "question": "What is the decimal value of the binary number 1010?",
+      "technicalInsight": "Each binary position is a power of 2, starting from 2^0 on the right."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "HTML is the standard markup language used to structure web pages.",
+      "options": [
+        "HighText Machine Language",
+        "HyperText Markup Language",
+        "Home Tool Markup Language",
+        "HyperText and Text Markup Language"
+      ],
+      "question": "What does HTML stand for?",
+      "technicalInsight": "HTML describes structure, CSS describes presentation, and JavaScript adds behaviour."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "In a stack, the last element pushed is the first one popped.",
+      "options": [
+        "Stack",
+        "Queue",
+        "Binary tree",
+        "Linked list"
+      ],
+      "question": "Which data structure follows the Last In, First Out (LIFO) principle?",
+      "technicalInsight": "Function calls use a call stack, which is why recursion needs a base case."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Each comparison halves the search space, giving logarithmic time.",
+      "options": [
+        "O(1)",
+        "O(n)",
+        "O(n log n)",
+        "O(log n)"
+      ],
+      "question": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+      "technicalInsight": "Binary search only works when the data is already sorted."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "SELECT reads rows from one or more tables without modifying them.",
+      "options": [
+        "SELECT",
+        "UPDATE",
+        "DELETE",
+        "INSERT"
+      ],
+      "question": "Which SQL statement is used to retrieve data from a database table?",
+      "technicalInsight": "Use WHERE with SELECT to filter which rows are returned."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Round robin cycles through processes, giving each one a short time quantum.",
+      "options": [
+        "The CPU only after I/O completes",
+        "A fixed time slice called a quantum",
+        "The CPU until it finishes",
+        "Priority based on memory size"
+      ],
+      "question": "In operating systems, round-robin scheduling gives each ready process:",
+      "technicalInsight": "A very small quantum increases context-switching overhead."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 1,
+      "explanation": "An IPv4 address has four 8-bit octets, totalling 32 bits.",
+      "options": [
+        "64 bits",
+        "128 bits",
+        "16 bits",
+        "32 bits"
+      ],
+      "question": "How many bits are in an IPv4 address?",
+      "technicalInsight": "IPv6 addresses are 128 bits long."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "A primary key value is unique and not null for every row.",
+      "options": [
+        "To uniquely identify each row",
+        "To sort the table alphabetically",
+        "To store large text values",
+        "To connect to the internet"
+      ],
+      "question": "What is the main purpose of a primary key in a relational database table?",
+      "technicalInsight": "A foreign key in one table usually references a primary key in another."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 2,
+      "explanation": "The base case is the stopping condition that returns without another recursive call.",
+      "options": [
+        "To convert it into a loop",
+        "To stop the recursion from continuing forever",
+        "To make it run faster",
+        "To declare local variables"
+      ],
+      "question": "Why does every recursive function need a base case?",
+      "technicalInsight": "Without a reachable base case, recursion causes a stack overflow."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 1,
+      "explanation": "HTTP servers listen on port 80 by default.",
+      "options": [
+        "25",
+        "443",
+        "80",
+        "21"
+      ],
+      "question": "Which port does HTTP use by default?",
+      "technicalInsight": "HTTPS uses port 443 by default."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "C arrays are zero-indexed, so the first element is at index 0.",
+      "options": [
+        "0",
+        "-1",
+        "1",
+        "It depends on the array size"
+      ],
+      "question": "In C, what is the index of the first element of an array?",
+      "technicalInsight": "An array of n elements has valid indices from 0 to n - 1."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Normalization organizes tables so each fact is stored once, reducing inconsistency.",
+      "options": [
+        "To remove all primary keys",
+        "To increase data redundancy",
+        "To make tables larger",
+        "To reduce redundancy and update anomalies"
+      ],
+      "question": "What is the main goal of database normalization?",
+      "technicalInsight": "Third normal form removes transitive dependencies between non-key attributes."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "TCP establishes a connection and retransmits lost data to ensure reliable, ordered delivery.",
+      "options": [
+        "It is connectionless and unreliable",
+        "It does not use port numbers",
+        "It guarantees ordered, reliable delivery",
+        "It is only used for video streaming"
+      ],
+      "question": "Which statement about TCP is correct?",
+      "technicalInsight": "UDP is faster but does not guarantee delivery or order."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A compiler translates a whole program from a high-level language into a target form such as machine code.",
+      "options": [
+        "Executes code line by line only",
+        "Stores files on disk",
+        "Translates source code into machine code or another target form",
+        "Connects computers to a network"
+      ],
+      "question": "What does a compiler do?",
+      "technicalInsight": "An interpreter executes source code more directly, statement by statement."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Only the new node's next pointer and the head pointer need to change.",
+      "options": [
+        "O(n) time",
+        "O(log n) time",
+        "O(1) time",
+        "O(n^2) time"
+      ],
+      "question": "Inserting a new node at the head of a singly linked list (with a head pointer) takes:",
+      "technicalInsight": "Finding an element by position in a linked list still takes O(n) time."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Deadlock requires mutual exclusion, hold and wait, no preemption, and circular wait.",
+      "options": [
+        "Preemption of all resources",
+        "Circular wait",
+        "Multithreading",
+        "Infinite memory"
+      ],
+      "question": "Which of the following is one of the four necessary conditions for deadlock?",
+      "technicalInsight": "Breaking any one of the four conditions prevents deadlock."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "DNS resolves human-readable domain names to the IP addresses computers use.",
+      "options": [
+        "Compressing web pages",
+        "Translating domain names into IP addresses",
+        "Encrypting web traffic",
+        "Assigning MAC addresses"
+      ],
+      "question": "What is the role of DNS on the internet?",
+      "technicalInsight": "DNS results are cached to make repeated lookups faster."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 3,
+      "explanation": "Level k can hold at most 2^k nodes, so level 3 holds at most 2^3 = 8.",
+      "options": [
+        "16",
+        "6",
+        "8",
+        "4"
+      ],
+      "question": "In a binary tree where the root is at level 0, what is the maximum number of nodes at level 3?",
+      "technicalInsight": "A perfect binary tree of height h has 2^(h+1) - 1 total nodes."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 3,
+      "explanation": "A collision occurs when different keys map to the same hash table slot.",
+      "options": [
+        "A program crashing",
+        "Two computers using the same IP",
+        "A disk running out of space",
+        "Two keys hashing to the same index"
+      ],
+      "question": "In hashing, what is a collision?",
+      "technicalInsight": "Chaining and open addressing are two common collision-resolution methods."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 3,
+      "explanation": "A page fault is raised when the needed page must be loaded from disk into RAM.",
+      "options": [
+        "When a program accesses a page not currently in RAM",
+        "When two processes share memory",
+        "When the CPU overheats",
+        "When a file is deleted"
+      ],
+      "question": "When does a page fault occur in virtual memory?",
+      "technicalInsight": "Frequent page faults can cause thrashing, where the system spends most time swapping."
+    }
+  ],
+  "english": [
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "'Rapid' means happening quickly, so 'fast' is the closest synonym.",
+      "options": [
+        "Fast",
+        "Late",
+        "Weak",
+        "Slow"
+      ],
+      "question": "Choose the word closest in meaning to 'rapid'.",
+      "technicalInsight": "A synonym has a similar meaning; an antonym has the opposite meaning."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 1,
+      "explanation": "'Ancient' means very old, so its opposite is 'modern'.",
+      "options": [
+        "Past",
+        "Old",
+        "Modern",
+        "Antique"
+      ],
+      "question": "Choose the antonym of 'ancient'.",
+      "technicalInsight": "Antonyms are words with opposite meanings."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "With 'she' in the present simple tense, the verb takes -es: 'goes'.",
+      "options": [
+        "She go to school every day.",
+        "She goes to school every day.",
+        "She going to school every day.",
+        "She gone to school every day."
+      ],
+      "question": "Choose the correct sentence.",
+      "technicalInsight": "He, she and it take verbs ending in -s or -es in the present simple."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "'Child' has the irregular plural 'children'.",
+      "options": [
+        "Childes",
+        "Children",
+        "Childs",
+        "Childrens"
+      ],
+      "question": "What is the plural of 'child'?",
+      "technicalInsight": "Other irregular plurals include 'men', 'women' and 'teeth'."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "The past simple form of 'go' is 'went'.",
+      "options": [
+        "Gone to",
+        "Went",
+        "Goes",
+        "Goed"
+      ],
+      "question": "What is the past tense of 'go'?",
+      "technicalInsight": "'Gone' is the past participle, used with has/have: 'has gone'."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "'Honest' begins with a vowel sound because the h is silent, so 'an' is used.",
+      "options": [
+        "an",
+        "No article needed",
+        "a",
+        "the only"
+      ],
+      "question": "He is ___ honest man. Choose the correct article.",
+      "technicalInsight": "Choose a/an by the starting sound, not just the first letter."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 1,
+      "explanation": "The fixed phrase is 'good at' a subject or activity.",
+      "options": [
+        "in",
+        "on",
+        "with",
+        "at"
+      ],
+      "question": "She is good ___ mathematics. Choose the correct preposition.",
+      "technicalInsight": "Similarly, we say 'bad at' and 'interested in'."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "'Scarce' means available in small amounts, like 'rare'.",
+      "options": [
+        "Heavy",
+        "Plentiful",
+        "Rare",
+        "Cheap"
+      ],
+      "question": "Choose the word closest in meaning to 'scarce'.",
+      "technicalInsight": "The noun form is 'scarcity', meaning a shortage."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 1,
+      "explanation": "'Good' has the irregular comparative 'better' and superlative 'best'.",
+      "options": [
+        "Gooder",
+        "More good",
+        "Best",
+        "Better"
+      ],
+      "question": "What is the comparative form of 'good'?",
+      "technicalInsight": "Similarly, 'bad' becomes 'worse' and 'worst'."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "'Honesty' names an abstract quality, so it is an abstract noun.",
+      "options": [
+        "Honesty",
+        "The",
+        "Best",
+        "Is"
+      ],
+      "question": "In the sentence 'Honesty is the best policy', which word is a noun?",
+      "technicalInsight": "Abstract nouns name qualities or ideas that cannot be touched."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 3,
+      "explanation": "In the passive, the object 'the cake' becomes the subject: 'was eaten by Ali'.",
+      "options": [
+        "Ali was eaten by the cake.",
+        "The cake ate Ali.",
+        "The cake was eaten by Ali.",
+        "The cake is eat by Ali."
+      ],
+      "question": "Choose the correct passive form of: 'Ali ate the cake.'",
+      "technicalInsight": "Passive form uses a form of 'be' plus the past participle."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 2,
+      "explanation": "The correct spelling is 'necessary', with one c and double s.",
+      "options": [
+        "Necessery",
+        "Necessary",
+        "Neccessary",
+        "Necesary"
+      ],
+      "question": "Choose the correct spelling.",
+      "technicalInsight": "A common memory aid: one collar (c) and two socks (ss)."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "'Break the ice' means to ease initial awkwardness and start talking.",
+      "options": [
+        "To start a conversation in a social situation",
+        "To feel very cold",
+        "To break frozen water",
+        "To end a friendship"
+      ],
+      "question": "What does the idiom 'break the ice' mean?",
+      "technicalInsight": "Idioms have meanings that differ from their literal words."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 3,
+      "explanation": "'Neither' is singular, so it takes the singular verb 'was'.",
+      "options": [
+        "are",
+        "were",
+        "have",
+        "was"
+      ],
+      "question": "Neither of the boys ___ present yesterday. Choose the correct verb.",
+      "technicalInsight": "'Neither of' is followed by a plural noun but a singular verb in formal English."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "A diligent person works carefully and persistently.",
+      "options": [
+        "Careless",
+        "Lazy",
+        "Hardworking",
+        "Proud"
+      ],
+      "question": "Choose the word closest in meaning to 'diligent'.",
+      "technicalInsight": "The noun form is 'diligence'."
+    }
+  ],
+  "islamic-studies": [
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Surah Al-Fatiha is the opening chapter of the Quran.",
+      "options": [
+        "Al-Ikhlas",
+        "Ya-Sin",
+        "Al-Baqarah",
+        "Al-Fatiha"
+      ],
+      "question": "What is the first surah of the Quran?",
+      "technicalInsight": "Al-Fatiha has seven verses and is recited in every unit of prayer."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The Quran contains 114 surahs.",
+      "options": [
+        "114",
+        "99",
+        "110",
+        "120"
+      ],
+      "question": "How many surahs (chapters) are there in the Quran?",
+      "technicalInsight": "The longest surah is Al-Baqarah and the shortest is Al-Kawthar."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Fasting from dawn to sunset is observed during Ramadan.",
+      "options": [
+        "Shawwal",
+        "Rajab",
+        "Ramadan",
+        "Muharram"
+      ],
+      "question": "Muslims fast during which month of the Islamic calendar?",
+      "technicalInsight": "Eid al-Fitr is celebrated at the end of Ramadan."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Hajj takes place in Dhul-Hijjah, the twelfth month of the Islamic calendar.",
+      "options": [
+        "Ramadan",
+        "Dhul-Hijjah",
+        "Rabi al-Awwal",
+        "Safar"
+      ],
+      "question": "In which Islamic month is Hajj performed?",
+      "technicalInsight": "Eid al-Adha is celebrated during the days of Hajj."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Prophet Adam is regarded as the first prophet in Islam.",
+      "options": [
+        "Prophet Ibrahim",
+        "Prophet Adam",
+        "Prophet Musa",
+        "Prophet Nuh"
+      ],
+      "question": "Who is regarded in Islam as the first prophet?",
+      "technicalInsight": "Prophet Muhammad is regarded as the final prophet in Islam."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The Kaaba stands in the Masjid al-Haram in Makkah.",
+      "options": [
+        "Makkah",
+        "Jerusalem",
+        "Taif",
+        "Madinah"
+      ],
+      "question": "The Kaaba is located in which city?",
+      "technicalInsight": "Muslims face the direction of the Kaaba, called the qibla, when praying."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 1,
+      "explanation": "The five daily prayers are Fajr, Dhuhr, Asr, Maghrib and Isha.",
+      "options": [
+        "Four",
+        "Seven",
+        "Five",
+        "Three"
+      ],
+      "question": "How many obligatory daily prayers are there in Islam?",
+      "technicalInsight": "Prayer (Salah) is one of the five pillars of Islam."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Zakat is the obligatory giving of a portion of qualifying wealth to eligible recipients.",
+      "options": [
+        "Obligatory charity",
+        "Daily prayer",
+        "Fasting",
+        "Pilgrimage"
+      ],
+      "question": "Zakat, one of the pillars of Islam, refers to:",
+      "technicalInsight": "The five pillars are Shahada, Salah, Zakat, Sawm and Hajj."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Eid al-Fitr falls on the first day of Shawwal, right after Ramadan ends.",
+      "options": [
+        "Shaban",
+        "Ramadan",
+        "Dhul-Hijjah",
+        "Muharram"
+      ],
+      "question": "Eid al-Fitr is celebrated immediately after which month?",
+      "technicalInsight": "Shawwal is the tenth month of the Islamic calendar."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 3,
+      "explanation": "The first revelation came to Prophet Muhammad in Cave Hira near Makkah.",
+      "options": [
+        "Cave Uhud",
+        "Cave Thawr",
+        "Cave Kahf",
+        "Cave Hira"
+      ],
+      "question": "According to Islamic tradition, the first revelation of the Quran came in which cave?",
+      "technicalInsight": "Cave Hira is on Jabal an-Nur, the Mountain of Light."
+    }
+  ],
+  "mathematics": [
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "By the power rule, d/dx(x^3) = 3x^(3-1) = 3x^2.",
+      "options": [
+        "x^2",
+        "x^4/4",
+        "3x^2",
+        "3x"
+      ],
+      "question": "What is the derivative of x^3 with respect to x?",
+      "technicalInsight": "The power rule states d/dx(x^n) = n x^(n-1)."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Integrating 2x gives 2 times x^2/2, which is x^2, plus a constant.",
+      "options": [
+        "x^2 + C",
+        "x + C",
+        "2",
+        "2x^2 + C"
+      ],
+      "question": "What is the integral of 2x with respect to x?",
+      "technicalInsight": "Always add the constant of integration C for indefinite integrals."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "There is 1 favourable outcome out of 2 equally likely outcomes.",
+      "options": [
+        "1/2",
+        "1",
+        "1/4",
+        "1/3"
+      ],
+      "question": "A fair coin is tossed once. What is the probability of getting heads?",
+      "technicalInsight": "Probabilities always lie between 0 and 1 inclusive."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Determinant = (2 x 4) - (3 x 1) = 8 - 3 = 5.",
+      "options": [
+        "8",
+        "5",
+        "11",
+        "-5"
+      ],
+      "question": "What is the determinant of the matrix [[2, 3], [1, 4]]?",
+      "technicalInsight": "A square matrix is invertible only if its determinant is non-zero."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 2,
+      "explanation": "x^2 - 5x + 6 factors as (x - 2)(x - 3), so the roots are 2 and 3.",
+      "options": [
+        "1 and 6",
+        "-2 and -3",
+        "5 and 6",
+        "2 and 3"
+      ],
+      "question": "What are the roots of x^2 - 5x + 6 = 0?",
+      "technicalInsight": "For x^2 + bx + c, the roots multiply to c and add to -b."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 2,
+      "explanation": "10^3 = 1000, so log10(1000) = 3.",
+      "options": [
+        "10",
+        "3",
+        "100",
+        "2"
+      ],
+      "question": "What is log base 10 of 1000?",
+      "technicalInsight": "Logarithms are the inverse operation of exponentiation."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 1,
+      "explanation": "On the unit circle, sin(90 degrees) equals 1.",
+      "options": [
+        "Undefined",
+        "0",
+        "1",
+        "1/2"
+      ],
+      "question": "What is the value of sin(90 degrees)?",
+      "technicalInsight": "cos(90 degrees) = 0, and tan(90 degrees) is undefined."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Each term increases by 3, so the next term is 11 + 3 = 14.",
+      "options": [
+        "13",
+        "12",
+        "14",
+        "15"
+      ],
+      "question": "What is the next term in the sequence 2, 5, 8, 11, ...?",
+      "technicalInsight": "This is an arithmetic sequence with common difference 3."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Slope = (11 - 3) / (6 - 2) = 8 / 4 = 2.",
+      "options": [
+        "4",
+        "2",
+        "3",
+        "1"
+      ],
+      "question": "What is the slope of the line through the points (2, 3) and (6, 11)?",
+      "technicalInsight": "Slope measures rise over run between two points."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 2,
+      "explanation": "5! = 5 x 4 x 3 x 2 x 1 = 120.",
+      "options": [
+        "720",
+        "120",
+        "60",
+        "25"
+      ],
+      "question": "What is 5 factorial (5!)?",
+      "technicalInsight": "By convention, 0! = 1."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 2,
+      "explanation": "The inner dimensions (3 and 3) match, and the result takes the outer dimensions 2x4.",
+      "options": [
+        "3x3",
+        "4x2",
+        "The product is not defined",
+        "2x4"
+      ],
+      "question": "Matrix A is 2x3 and matrix B is 3x4. What is the size of the product AB?",
+      "technicalInsight": "Matrix multiplication is generally not commutative: AB is not equal to BA."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 3,
+      "explanation": "This standard limit equals 1 when x is measured in radians.",
+      "options": [
+        "Infinity",
+        "0",
+        "1",
+        "It does not exist"
+      ],
+      "question": "What is the limit of sin(x)/x as x approaches 0 (x in radians)?",
+      "technicalInsight": "This limit is used to derive the derivative of sin(x)."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The sum is 28, and 28 divided by 4 values equals 7.",
+      "options": [
+        "7",
+        "8",
+        "6",
+        "28"
+      ],
+      "question": "What is the mean of 4, 8, 6 and 10?",
+      "technicalInsight": "The mean is sensitive to extreme values called outliers."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 3,
+      "explanation": "5 choose 2 = 5! / (2! x 3!) = 10.",
+      "options": [
+        "5",
+        "25",
+        "20",
+        "10"
+      ],
+      "question": "In how many ways can 2 students be chosen from a group of 5?",
+      "technicalInsight": "Combinations ignore order, while permutations consider order."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "By definition, i is the square root of -1, so i^2 = -1.",
+      "options": [
+        "-1",
+        "i",
+        "-i",
+        "1"
+      ],
+      "question": "What is i^2, where i is the imaginary unit?",
+      "technicalInsight": "Powers of i repeat in a cycle of four: i, -1, -i, 1."
+    }
+  ],
+  "pakistan-kp-gk": [
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Islamabad is the capital of Pakistan.",
+      "options": [
+        "Islamabad",
+        "Lahore",
+        "Karachi",
+        "Peshawar"
+      ],
+      "question": "What is the capital city of Pakistan?",
+      "technicalInsight": "Karachi was Pakistan's first capital after independence."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Peshawar is the provincial capital of Khyber Pakhtunkhwa.",
+      "options": [
+        "Mardan",
+        "Peshawar",
+        "Swat",
+        "Abbottabad"
+      ],
+      "question": "What is the capital of Khyber Pakhtunkhwa?",
+      "technicalInsight": "Peshawar lies near the eastern end of the Khyber Pass."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Pakistan gained independence on 14 August 1947.",
+      "options": [
+        "1947",
+        "1940",
+        "1971",
+        "1956"
+      ],
+      "question": "Pakistan became independent in which year?",
+      "technicalInsight": "14 August is celebrated as Independence Day in Pakistan."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Muhammad Ali Jinnah led the Pakistan Movement and is honoured as Quaid-e-Azam.",
+      "options": [
+        "Liaquat Ali Khan",
+        "Muhammad Ali Jinnah",
+        "Allama Iqbal",
+        "Sir Syed Ahmad Khan"
+      ],
+      "question": "Who is known as the founder of Pakistan?",
+      "technicalInsight": "Allama Iqbal is honoured as the national poet of Pakistan."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "The Indus is Pakistan's longest river, flowing from the north to the Arabian Sea.",
+      "options": [
+        "Indus",
+        "Chenab",
+        "Ravi",
+        "Jhelum"
+      ],
+      "question": "Which is the longest river in Pakistan?",
+      "technicalInsight": "The Indus is called Sindh in Urdu and Sindhu in older texts."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 2,
+      "explanation": "The Khyber Pass is a mountain pass between Pakistan and Afghanistan.",
+      "options": [
+        "India",
+        "China",
+        "Iran",
+        "Afghanistan"
+      ],
+      "question": "The Khyber Pass connects Pakistan with which country?",
+      "technicalInsight": "The pass has been a historic trade and travel route for centuries."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Urdu is the national language of Pakistan.",
+      "options": [
+        "Pashto",
+        "Sindhi",
+        "Punjabi",
+        "Urdu"
+      ],
+      "question": "What is the national language of Pakistan?",
+      "technicalInsight": "Pakistan has many regional languages, including Pashto, Punjabi, Sindhi and Balochi."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 1,
+      "explanation": "Pakistan's currency is the Pakistani rupee.",
+      "options": [
+        "Taka",
+        "Rial",
+        "Rupee",
+        "Dinar"
+      ],
+      "question": "What is the currency of Pakistan?",
+      "technicalInsight": "The State Bank of Pakistan issues the country's currency notes."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "K2, in the Karakoram range, is Pakistan's highest peak and the world's second highest.",
+      "options": [
+        "K2",
+        "Nanga Parbat",
+        "Tirich Mir",
+        "Rakaposhi"
+      ],
+      "question": "Which is the highest mountain peak in Pakistan?",
+      "technicalInsight": "K2 is about 8,611 metres above sea level."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Tarbela Dam, in Khyber Pakhtunkhwa, is built on the Indus River.",
+      "options": [
+        "Swat",
+        "Indus",
+        "Jhelum",
+        "Kabul"
+      ],
+      "question": "Tarbela Dam is built on which river?",
+      "technicalInsight": "Tarbela is one of the world's largest earth-filled dams."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 3,
+      "explanation": "Pakistan's current Constitution was adopted in 1973.",
+      "options": [
+        "1956",
+        "1973",
+        "1962",
+        "1985"
+      ],
+      "question": "In which year was Pakistan's current Constitution adopted?",
+      "technicalInsight": "Pakistan had earlier constitutions in 1956 and 1962."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 3,
+      "explanation": "The province was called the North-West Frontier Province before being renamed in 2010.",
+      "options": [
+        "West Punjab",
+        "Northern Areas",
+        "North-West Frontier Province",
+        "Frontier States"
+      ],
+      "question": "Khyber Pakhtunkhwa was previously known by which name?",
+      "technicalInsight": "The name was changed through the 18th Constitutional Amendment."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Mohenjo-daro is an archaeological site in Sindh, near Larkana.",
+      "options": [
+        "Punjab",
+        "Khyber Pakhtunkhwa",
+        "Sindh",
+        "Balochistan"
+      ],
+      "question": "Mohenjo-daro, an ancient Indus Valley city, is located in which province?",
+      "technicalInsight": "Mohenjo-daro was one of the largest cities of the Indus Valley Civilization."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "The Badshahi Mosque is a Mughal-era mosque in Lahore, Punjab.",
+      "options": [
+        "Hyderabad",
+        "Peshawar",
+        "Lahore",
+        "Multan"
+      ],
+      "question": "The Badshahi Mosque is located in which city?",
+      "technicalInsight": "It was built during the reign of the Mughal emperor Aurangzeb."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 3,
+      "explanation": "The Kabul River flows into the Indus River near Attock.",
+      "options": [
+        "Sutlej",
+        "Jhelum",
+        "Chenab",
+        "Indus"
+      ],
+      "question": "Near Attock, the Kabul River joins which major river?",
+      "technicalInsight": "The Swat River is a tributary of the Kabul River."
+    }
+  ],
+  "physics": [
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 1,
+      "explanation": "Force is measured in newtons, where 1 N = 1 kg m/s^2.",
+      "options": [
+        "Pascal",
+        "Watt",
+        "Joule",
+        "Newton"
+      ],
+      "question": "What is the SI unit of force?",
+      "technicalInsight": "The joule is the unit of energy and the watt is the unit of power."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Using v = u + at gives v = 5 + (2 x 3) = 11 m/s.",
+      "options": [
+        "11 m/s",
+        "10 m/s",
+        "8 m/s",
+        "15 m/s"
+      ],
+      "question": "A body starts at 5 m/s and accelerates at 2 m/s^2 for 3 seconds. What is its final velocity?",
+      "technicalInsight": "This equation applies when acceleration is constant."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "KE = (1/2)mv^2 = 0.5 x 2 x 9 = 9 J.",
+      "options": [
+        "18 J",
+        "3 J",
+        "9 J",
+        "6 J"
+      ],
+      "question": "What is the kinetic energy of a 2 kg mass moving at 3 m/s?",
+      "technicalInsight": "Kinetic energy depends on the square of speed, so doubling speed quadruples it."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 1,
+      "explanation": "By Ohm's law, V = IR = 2 x 5 = 10 V.",
+      "options": [
+        "20 V",
+        "2.5 V",
+        "10 V",
+        "7 V"
+      ],
+      "question": "A current of 2 A flows through a 5 ohm resistor. What is the voltage across it?",
+      "technicalInsight": "Ohm's law applies directly to ohmic conductors at constant temperature."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Light travels at about 300,000 km/s, which is 3 x 10^8 m/s.",
+      "options": [
+        "3 x 10^10 m/s",
+        "3 x 10^8 m/s",
+        "3 x 10^6 m/s",
+        "340 m/s"
+      ],
+      "question": "What is the approximate speed of light in a vacuum?",
+      "technicalInsight": "340 m/s is approximately the speed of sound in air."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 1,
+      "explanation": "Frequency is measured in hertz, meaning cycles per second.",
+      "options": [
+        "Hertz",
+        "Ampere",
+        "Second",
+        "Metre"
+      ],
+      "question": "What is the SI unit of frequency?",
+      "technicalInsight": "Frequency and period are reciprocals: f = 1/T."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 1,
+      "explanation": "Near Earth's surface, g is approximately 9.8 m/s^2.",
+      "options": [
+        "19.6 m/s^2",
+        "9.8 m/s^2",
+        "98 m/s^2",
+        "1.6 m/s^2"
+      ],
+      "question": "What is the approximate acceleration due to gravity at Earth's surface?",
+      "technicalInsight": "On the Moon, g is about 1.6 m/s^2, roughly one-sixth of Earth's."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 1,
+      "explanation": "A convex lens is thicker in the middle and converges parallel light rays.",
+      "options": [
+        "Plano-concave lens",
+        "Concave lens",
+        "Convex lens",
+        "Cylindrical mirror"
+      ],
+      "question": "Which type of lens is a converging lens?",
+      "technicalInsight": "A concave lens diverges light and always forms a virtual, diminished image."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 2,
+      "explanation": "Power P = VI = 12 x 2 = 24 W.",
+      "options": [
+        "24 W",
+        "14 W",
+        "48 W",
+        "6 W"
+      ],
+      "question": "An appliance operates at 12 V and draws 2 A. What power does it use?",
+      "technicalInsight": "Electrical energy used equals power multiplied by time."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 3,
+      "explanation": "Wave speed equals frequency multiplied by wavelength.",
+      "options": [
+        "v = f + lambda",
+        "v = lambda / f",
+        "v = f / lambda",
+        "v = f x lambda"
+      ],
+      "question": "For a wave, which relation connects speed (v), frequency (f) and wavelength (lambda)?",
+      "technicalInsight": "When a wave enters a new medium, its frequency stays the same but wavelength changes."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Momentum p = mv = 3 x 4 = 12 kg m/s.",
+      "options": [
+        "1.33 kg m/s",
+        "12 kg m/s",
+        "24 kg m/s",
+        "7 kg m/s"
+      ],
+      "question": "What is the momentum of a 3 kg object moving at 4 m/s?",
+      "technicalInsight": "Total momentum is conserved in collisions when no external impulse acts."
+    },
+    {
+      "correctAnswerIndex": 3,
+      "difficulty": 2,
+      "explanation": "Light bends at a boundary because its speed changes in the new medium.",
+      "options": [
+        "Its colour only",
+        "Its frequency",
+        "Its energy to zero",
+        "Its speed"
+      ],
+      "question": "Refraction of light occurs because light changes what when entering a different medium?",
+      "technicalInsight": "Snell's law relates the angles and refractive indices of the two media."
+    },
+    {
+      "correctAnswerIndex": 0,
+      "difficulty": 3,
+      "explanation": "An alpha particle is a helium-4 nucleus with 2 protons and 2 neutrons.",
+      "options": [
+        "2 protons and 2 neutrons",
+        "1 proton and 1 neutron",
+        "1 electron and 1 proton",
+        "2 protons and 1 neutron"
+      ],
+      "question": "An alpha particle consists of:",
+      "technicalInsight": "Alpha emission reduces the mass number by 4 and atomic number by 2."
+    },
+    {
+      "correctAnswerIndex": 2,
+      "difficulty": 2,
+      "explanation": "Series resistances add directly: 4 + 6 = 10 ohms.",
+      "options": [
+        "2.4 ohms",
+        "5 ohms",
+        "10 ohms",
+        "24 ohms"
+      ],
+      "question": "Resistors of 4 ohms and 6 ohms are connected in series. What is the total resistance?",
+      "technicalInsight": "In parallel, the total resistance is always less than the smallest resistor."
+    },
+    {
+      "correctAnswerIndex": 1,
+      "difficulty": 2,
+      "explanation": "Work = force x distance = 10 x 5 = 50 J.",
+      "options": [
+        "100 J",
+        "50 J",
+        "15 J",
+        "2 J"
+      ],
+      "question": "A constant force of 10 N moves an object 5 m in the direction of the force. How much work is done?",
+      "technicalInsight": "No work is done by a force perpendicular to the displacement."
+    }
+  ]
+}

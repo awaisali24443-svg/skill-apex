@@ -20,7 +20,7 @@ function addMessage(role, text, isTyping = false) {
     
     let icon = role === 'ai' ? '<svg class="icon"><use href="assets/icons/feather-sprite.svg#cpu"/></svg>' : '<svg class="icon"><use href="assets/icons/feather-sprite.svg#user"/></svg>';
     
-    let contentHtml = text;
+    let contentHtml = String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     if (isTyping) {
         contentHtml = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
     }
@@ -96,14 +96,14 @@ async function handleCompletion(result) {
     soundService.playSound('achievement');
     
     // Jump Start Logic
-    const level = result.recommendedLevel || 1;
+    const level = Math.min(45, Math.max(1, result.recommendedLevel || 1));
     const topic = result.topic || currentTopic || "General Knowledge";
     
     showToast(`Skill Assessed: Level ${level}`, 'success');
     
     // Generate the journey with the OVERRIDE level
     const journey = await learningPathService.startOrGetJourney(topic, {
-        totalLevels: 100, // Standard scale
+        totalLevels: 50,
         description: `Custom path generated via Neural Calibration. Based on initial assessment.`,
         currentLevel: level, // KEY: This jumps the user ahead
         styleClass: 'topic-programming' // Default style, or could inference from topic string

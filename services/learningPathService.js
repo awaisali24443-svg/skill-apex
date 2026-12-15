@@ -61,7 +61,7 @@ export async function startOrGetJourney(goal, preCalculatedPlan = null) {
         description: plan.description,
         // Use the calibrated level if provided, otherwise start at 1
         currentLevel: plan.currentLevel || 1, 
-        totalLevels: plan.totalLevels || 100, // Ensure default
+        totalLevels: plan.totalLevels || 50, // Ensure default
         styleClass: plan.styleClass || 'topic-programming',
         createdAt: new Date().toISOString(),
     };
@@ -82,4 +82,23 @@ export function completeLevel(journeyId) {
 export function deleteJourney(journeyId) {
     gameProgress = gameProgress.filter(p => p.id !== journeyId);
     saveProgress();
+}
+
+const INTEREST_KEY = 'knowledge-tester-interest';
+
+export function getUserInterest() {
+    try { return localStorage.getItem(INTEREST_KEY); } catch (e) { return null; }
+}
+
+export function setUserInterest(interest) {
+    try {
+        if (interest) localStorage.setItem(INTEREST_KEY, interest);
+        else localStorage.removeItem(INTEREST_KEY);
+    } catch (e) {}
+}
+
+export function getInterestTopics(interest) {
+    const tracks = apiService.STUDY_TRACKS || [];
+    const filtered = tracks.filter(t => t.interest === interest);
+    return filtered.length ? filtered : tracks;
 }

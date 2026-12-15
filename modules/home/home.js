@@ -17,15 +17,19 @@ async function runDiagnostics() {
     }
 }
 
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 function setupEchoes() {
     const ticker = document.getElementById('echoes-ticker');
     firebaseService.listenToGlobalEchoes((echoes) => {
         if (!ticker) return;
         ticker.innerHTML = echoes.map(e => {
             let msg = '';
-            if (e.type === 'LEVEL_UP') msg = `Agent <strong>${e.userName}</strong> reached Level ${e.topic}`;
-            else if (e.type === 'JOURNEY_START') msg = `New protocol initialized for <strong>${e.topic}</strong>`;
-            else msg = `<strong>${e.userName}</strong> synchronized on ${e.topic}`;
+            if (e.type === 'LEVEL_UP') msg = `Agent <strong>${escapeHtml(e.userName)}</strong> reached Level ${escapeHtml(e.topic)}`;
+            else if (e.type === 'JOURNEY_START') msg = `New protocol initialized for <strong>${escapeHtml(e.topic)}</strong>`;
+            else msg = `<strong>${escapeHtml(e.userName)}</strong> synchronized on ${escapeHtml(e.topic)}`;
             return `<span class="echo-item">${msg}</span>`;
         }).join('');
     });
@@ -40,7 +44,7 @@ function renderResumeCard() {
         <div class="mission-content hud-corners">
             <div class="mission-info">
                 <h4>Primary Objective</h4>
-                <h2 class="glow-text">${active.goal}</h2>
+                <h2 class="glow-text">${escapeHtml(active.goal)}</h2>
                 <div class="mission-meta"><span>PROGRESS: ${progress}%</span></div>
             </div>
             <button class="btn btn-primary" id="resume-btn">RESUME MISSION</button>

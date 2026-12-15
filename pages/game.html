@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Apex | Journey Map</title>
+    <link rel="stylesheet" href="/global/global.css">
+    <link id="theme-stylesheet" rel="stylesheet" href="/themes/theme-light-cyber.css">
+</head>
+<body>
+    <script type="module">
+        import { initPageShell } from '../services/layoutService.js';
+        import * as gameMapModule from '../modules/game-map/game-map.js';
+
+        async function init() {
+            await initPageShell();
+            const pageContent = document.getElementById('page-content');
+
+            const html = await fetch('../modules/game-map/game-map.html').then(res => res.text());
+            const css = await fetch('../modules/game-map/game-map.css').then(res => res.text());
+
+            const style = document.createElement('style');
+            style.textContent = css;
+            document.head.appendChild(style);
+
+            pageContent.innerHTML = html;
+            gameMapModule.init();
+        }
+        init();
+    </script>
+    <script src="/global/global.js"></script>
+</body>
+</html>

@@ -54,7 +54,15 @@ export function init() {
     if (history.length > 0) {
         elements.knowledgeIndex.textContent = new Set(history.map(h => h.topic.split('-')[0])).size;
         elements.totalTime.textContent = `${Math.round(history.length * 0.5)}h`;
-        elements.gradeLetter.textContent = 'A'; // Logic placeholder
+        const quizzes = history.filter(h => h.type === 'quiz' && h.totalQuestions > 0);
+        if (quizzes.length > 0) {
+            const accuracy = quizzes.reduce((a, h) => a + h.score, 0) / quizzes.reduce((a, h) => a + h.totalQuestions, 0);
+            elements.gradeLetter.textContent =
+                accuracy >= 0.9 ? 'A+' : accuracy >= 0.8 ? 'A' : accuracy >= 0.7 ? 'B' :
+                accuracy >= 0.6 ? 'C' : accuracy >= 0.5 ? 'D' : 'E';
+        } else {
+            elements.gradeLetter.textContent = '—';
+        }
     }
 
     renderDecayGraph();

@@ -22,6 +22,7 @@ async function startLevel() {
         return window.history.back();
     }
     currentQuestions = data.questions;
+    if (data.source === 'offline-bank') showToast('Offline question bank — no internet needed.', 'info');
     document.getElementById('level-loading-state').classList.remove('active');
     document.getElementById('level-quiz-state').classList.add('active');
     renderQuestion();
@@ -49,6 +50,8 @@ function renderQuestion() {
     document.getElementById('quiz-progress-bar-fill').style.width = `${progress}%`;
     document.getElementById('quiz-progress-text').textContent = `Question ${currentQuestionIndex + 1} of ${currentQuestions.length}`;
     
+    const feedback = document.getElementById('quiz-feedback');
+    if (feedback) feedback.style.display = 'none';
     startTime = Date.now();
 }
 
@@ -66,11 +69,31 @@ function handleAnswer(index) {
         soundService.playSound('incorrect');
     }
 
-    if (++currentQuestionIndex < currentQuestions.length) {
-        // Small delay to let the sound play and button state show
-        setTimeout(renderQuestion, 200);
+    // Instant teaching feedback: highlight right/wrong, explain, then Next.
+    const container = document.getElementById('quiz-options-container');
+    [...container.children].forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === q.correctAnswerIndex) btn.classList.add('correct');
+        else if (i === index) btn.classList.add('incorrect');
+    });
+    const feedback = document.getElementById('quiz-feedback');
+    const isLast = currentQuestionIndex + 1 >= currentQuestions.length;
+    if (feedback) {
+        document.getElementById('quiz-feedback-title').textContent = isCorrect ? 'Correct! Well done.' : `Not quite — correct answer: ${q.options[q.correctAnswerIndex]}`;
+        document.getElementById('quiz-feedback-text').textContent =
+            [q.explanation, q.technicalInsight].filter(Boolean).join(' ') || 'Review this concept in your Library after the level.';
+        const nextBtn = document.getElementById('quiz-next-btn');
+        nextBtn.textContent = isLast ? 'See Results' : 'Next Question';
+        feedback.style.display = 'block';
+        nextBtn.onclick = () => {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < currentQuestions.length) renderQuestion();
+            else finishLevel();
+        };
     } else {
-        setTimeout(finishLevel, 200);
+        currentQuestionIndex++;
+        if (currentQuestionIndex < currentQuestions.length) setTimeout(renderQuestion, 200);
+        else setTimeout(finishLevel, 200);
     }
 }
 

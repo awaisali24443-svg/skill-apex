@@ -1,9 +1,9 @@
 /**
  * @file Service Worker for Skill Apex PWA
- * @version 16.0.0 (Cloud Connected & Immersive Visuals)
+ * @version 4.0.0 (Offline bank + KPK tracks)
  */
 
-const CACHE_NAME = 'skill-apex-v16.0.0-final';
+const CACHE_NAME = 'skill-apex-v4.0.0';
 const FONT_CACHE_NAME = 'google-fonts-v2';
 
 const ESSENTIAL_ASSETS = [

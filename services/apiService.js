@@ -1,37 +1,54 @@
+const API_BASE_URL = '/api';
 
-import { showToast } from './toastService.js';
-import * as configService from './configService.js';
-
-const API_BASE_URL = '/api'; 
-
-async function postToServer(endpoint, body, retryCount = 2) {
+async function postToServer(endpoint, body, retryCount = 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
     try {
         const response = await fetch(`${API_BASE_URL}${endpoint}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
+            body: JSON.stringify(body),
+            signal: controller.signal,
         });
         if (!response.ok) {
-            if (retryCount > 0) return postToServer(endpoint, body, retryCount - 1);
+            if (response.status >= 500 && retryCount > 0) return postToServer(endpoint, body, retryCount - 1);
             throw new Error(`Server status: ${response.status}`);
         }
         return await response.json();
     } catch (error) {
         console.error(`Neural Link Error [${endpoint}]:`, error);
         return null;
+    } finally {
+        clearTimeout(timer);
     }
 }
 
+/**
+ * KPK-first study tracks. Every track maps to the server offline
+ * question bank, so each one works with no API key and no internet.
+ */
+export const STUDY_TRACKS = [
+    { name: 'Computer Science', description: 'BS CS core: programming, data structures, OS, networks, databases.', styleClass: 'topic-programming', interest: 'technology' },
+    { name: 'Biology — MDCAT', description: 'Cell biology, genetics and human physiology for MDCAT and FSc.', styleClass: 'topic-biology', interest: 'medical' },
+    { name: 'Physics — ETEA', description: 'Mechanics, electricity and optics for ETEA, board and FSc.', styleClass: 'topic-space', interest: 'engineering' },
+    { name: 'Chemistry — MDCAT & FSc', description: 'Atomic structure, bonding and organic basics, exam style.', styleClass: 'topic-ecology', interest: 'medical' },
+    { name: 'Mathematics — Board & ETEA', description: 'Algebra, calculus, probability and matrices with worked logic.', styleClass: 'topic-finance', interest: 'engineering' },
+    { name: 'English Grammar & Vocabulary', description: 'Grammar, sentence correction and vocabulary for every exam.', styleClass: 'topic-arts', interest: 'general' },
+    { name: 'Pakistan & KP General Knowledge', description: 'Pakistan and Khyber Pakhtunkhwa GK for KPPSC and competitive exams.', styleClass: 'topic-philosophy', interest: 'general' },
+    { name: 'Islamic Studies', description: 'Islamiat essentials for board and competitive examinations.', styleClass: 'topic-medicine', interest: 'general' },
+    { name: 'Cybersecurity', description: 'Security fundamentals, threats and defence. AI-powered when online.', styleClass: 'topic-robotics', interest: 'technology' },
+];
+
 export async function fetchTopics() {
-    return [
-        { name: "Advanced Cloud Architecture", description: "Mastering distributed systems.", styleClass: "topic-robotics" },
-        { name: "Neural Engineering", description: "From transformers to AGI.", styleClass: "topic-programming" },
-        { name: "Cybersecurity Protocol", description: "Zero trust and red teaming.", styleClass: "topic-biology" }
-    ];
+    return STUDY_TRACKS;
 }
 
 export async function generateJourneyPlan(topic) {
-    return await postToServer('/generate-journey-plan', { topic }) || { topicName: topic, totalLevels: 10, description: "Manual mode." };
+    return await postToServer('/generate-journey-plan', { topic }) || {
+        topicName: topic,
+        totalLevels: 50,
+        description: `Master ${topic} level by level — 5 questions per level, instant explanations, XP and streaks.`,
+    };
 }
 
 export async function generateCurriculumOutline(payload) {
@@ -53,12 +70,26 @@ export async function processInterviewStep(history, topic) {
 export async function checkSystemStatus() {
     const start = Date.now();
     try {
-        const res = await fetch(`${API_BASE_URL}/debug-status`, { method: 'POST' });
-        return { status: res.ok ? 'online' : 'offline', latency: Date.now() - start };
-    } catch (e) { return { status: 'error', latency: 0 }; }
+        const res = await fetch(`${API_BASE_URL}/health`);
+        const data = res.ok ? await res.json() : null;
+        return {
+            status: res.ok ? 'online' : 'offline',
+            latency: Date.now() - start,
+            aiConfigured: Boolean(data?.aiConfigured),
+            offlineBankQuestions: data?.offlineBankQuestions || 0,
+            version: data?.version || null,
+        };
+    } catch (e) {
+        return { status: 'error', latency: 0, aiConfigured: false, offlineBankQuestions: 0 };
+    }
 }
 
+/**
+ * The Gemini key lives ONLY on the server — never in the browser.
+ * Live voice needs a server-side token broker, so until that exists
+ * this returns null and the Aural module explains itself honestly
+ * instead of pretending to connect with a fake key.
+ */
 export async function getAIClient() {
-    const { GoogleGenAI } = await import("@google/genai");
-    return new GoogleGenAI({ apiKey: 'PROXY' });
+    return null;
 }

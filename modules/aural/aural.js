@@ -55,6 +55,11 @@ function bytesToBase64(bytes) {
 async function startSession() {
     updateUI(STATE.CONNECTING);
     try {
+        const status = await apiService.checkSystemStatus();
+        if (!status.aiConfigured) {
+            updateUI(STATE.ERROR, "VOICE TUTOR NEEDS A SERVER AI KEY — QUIZZES & CALIBRATION WORK OFFLINE");
+            return;
+        }
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         inputAudioContext = new AudioContext({ sampleRate: 16000 });
         outputAudioContext = new AudioContext({ sampleRate: 24000 });
@@ -120,7 +125,7 @@ async function startSession() {
             }).catch(() => {});
         };
     } catch (e) {
-        updateUI(STATE.ERROR, "HARDWARE FAILURE");
+        updateUI(STATE.ERROR, "MIC OR CONNECTION FAILED — CHECK PERMISSION AND TRY AGAIN");
         stopSession();
     }
 }

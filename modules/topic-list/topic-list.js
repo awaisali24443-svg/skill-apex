@@ -49,6 +49,10 @@ const ICON_MAP = {
     'topic-ecology': 'sun'          // Represents Environment/Nature
 };
 
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 function renderTopics(topics) {
     if (!topicGrid) return; // Safety check
     currentTopicsList = topics;
@@ -286,9 +290,9 @@ async function confirmAndStartJourney(topic, plan) {
     const outline = await apiService.generateCurriculumOutline({ topic, totalLevels: plan.totalLevels });
 
     const curriculumHtml = `
-        <p>The AI has designed a <strong>${plan.totalLevels}-level journey</strong> for "${topic}". Here is the proposed curriculum:</p>
+        <p>Your <strong>${plan.totalLevels}-level journey</strong> for "${escapeHtml(topic)}" is ready. Here is the proposed curriculum:</p>
         <ul class="curriculum-list">
-            ${outline.chapters.map(chapter => `<li>${chapter}</li>`).join('')}
+            ${(outline?.chapters || []).map(chapter => `<li>${escapeHtml(chapter)}</li>`).join('')}
         </ul>
     `;
 
@@ -333,34 +337,15 @@ async function handleFileSelect(event) {
         btnText.textContent = 'Scanning Image...';
     }
 
-    const reader = new FileReader();
-    reader.onloadend = async () => {
-        const base64String = reader.result.split(',')[1]; // Remove metadata prefix
-        const mimeType = file.type;
+    // Honest behaviour: file-content analysis needs the server AI key.
+    // Until then, use the file name as the topic suggestion instead of
+    // pretending the file was read.
+    const topicFromName = file.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').trim();
+    const input = document.getElementById('custom-topic-input');
+    if (topicFromName) input.value = topicFromName;
+    showToast('File analysis needs the server AI key. Topic filled from file name — tap Generate to build the journey.', 'info');
+    setGeneratingState(false);
 
-        try {
-            // New Generic Function handles both PDF and Images
-            // NOTE: apiService.generateJourneyFromFile needs to be implemented or we use a simplified version
-            // For now, let's assume we extract topic from OCR/Vision then standard plan
-            // Since `generateJourneyFromFile` isn't in provided `apiService`, we'd normally implement it there.
-            // For this snippet context, assuming it fails gracefully or exists.
-            
-            // MOCK implementation behavior for now to prevent crash if backend not ready
-            const plan = { topicName: "Analyzed Content", totalLevels: 10, description: "Generated from file." };
-            
-            // Auto-fill the input with the detected topic so user sees what happened
-            const input = document.getElementById('custom-topic-input');
-            input.value = plan.topicName;
-            
-            await confirmAndStartJourney(plan.topicName, plan);
-        } catch (error) {
-            console.error("File analysis error", error);
-            showToast(`Could not analyze file: ${error.message}`, 'error');
-        } finally {
-            setGeneratingState(false);
-        }
-    };
-    reader.readAsDataURL(file);
 }
 
 // --- Interview Start ---
