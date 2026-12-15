@@ -19,7 +19,7 @@ import http from 'http';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = '4.1.0';
+const VERSION = '4.1.1';
 const API_KEY = (process.env.API_KEY || process.env.GEMINI_API_KEY || '').trim();
 const HF_API_KEY = (process.env.HF_API_KEY || '').trim();
 const PORT = process.env.PORT || 3000;
@@ -270,7 +270,7 @@ app.post('/api/voice-token', voiceLimiter, async (req, res) => {
         return res.json({ token: token.name, model });
     } catch (e) {
         console.warn('Voice token failed:', e.message);
-        return res.status(502).json({ error: 'Could not start voice session. Please try again.' });
+        return res.status(502).json({ error: 'Could not start voice session. Please try again.', detail: String(e.message || e).slice(0, 200) });
     }
 });
 app.post('/api/debug-status', (req, res) => res.json(healthPayload()));
