@@ -250,7 +250,8 @@ app.post('/api/voice-token', voiceLimiter, async (req, res) => {
     if (!ai) return res.status(503).json({ error: 'Voice tutor needs a Gemini API key on the server (API_KEY). Quizzes and mock exams work offline.' });
     try {
         const model = process.env.LIVE_MODEL || 'gemini-2.5-flash-native-audio-preview-09-2025';
-        const token = await withTimeout(ai.authTokens.create({
+        const aiAlpha = new GoogleGenAI({ apiKey: API_KEY, httpOptions: { apiVersion: 'v1alpha' } });
+        const token = await withTimeout(aiAlpha.authTokens.create({
             config: {
                 uses: 1,
                 expireTime: new Date(Date.now() + 30 * 60 * 1000).toISOString(),

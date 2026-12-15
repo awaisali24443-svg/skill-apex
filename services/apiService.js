@@ -100,7 +100,7 @@ export async function getAIClient() {
     const { token } = await res.json();
     if (!token) return null;
     const { GoogleGenAI } = await import('@google/genai');
-    return new GoogleGenAI({ apiKey: token, apiVersion: 'v1beta' });
+    return new GoogleGenAI({ apiKey: token, httpOptions: { apiVersion: 'v1alpha' } });
 }
 
 export async function fetchExams() {
