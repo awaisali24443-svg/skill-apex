@@ -27,7 +27,7 @@ try {
         if (!health) await new Promise(r => setTimeout(r, 250));
     }
     check('health online', health?.status === 'online');
-    check('offline bank loaded (>=100 questions)', (health?.offlineBankQuestions || 0) >= 100, `got ${health?.offlineBankQuestions}`);
+    check('offline bank loaded (>=250 questions)', (health?.offlineBankQuestions || 0) >= 250, `got ${health?.offlineBankQuestions}`);
     check('AI honestly reported unconfigured', health?.aiConfigured === false);
 
     for (const [topic, cat] of [['Biology — MDCAT','biology'],['Physics — ETEA','physics'],['Computer Science','computer-science'],['Pakistan & KP General Knowledge','pakistan-kp-gk'],['English Grammar & Vocabulary','english']]) {
@@ -85,6 +85,21 @@ try {
     const mockPage = await fetch(BASE + '/mock');
     check('page /mock 200', mockPage.status === 200);
     check('voice-token without key -> 503 honest', (await post('/api/voice-token', {})).status === 503);
+    const roadmap = await post('/api/roadmap', { goal: 'Spanish language', level: 'beginner', minutesPerDay: 45, targetDays: 90 });
+    check('roadmap: Spanish personal tutor', roadmap.status === 200 && roadmap.data.type === 'language' && roadmap.data.roadmap.length >= 5 && roadmap.data.firstWeek.length === 7);
+    const roadmap2 = await post('/api/roadmap', { goal: 'German', level: 'intermediate', minutesPerDay: 30, targetDays: 60 });
+    check('roadmap: German any-course', roadmap2.status === 200 && roadmap2.data.roadmap.length >= 4);
+    check('roadmap missing goal -> 400', (await post('/api/roadmap', {})).status === 400);
+    const ask = await post('/api/tutor-ask', { question: 'What is photosynthesis in plants?' });
+    check('tutor-ask offline answer', ask.status === 200 && ask.data.answer.length > 20);
+    const daily = await fetch(BASE + '/api/daily-challenge').then(r => r.json());
+    check('daily challenge 5 questions', daily.questions?.length === 5);
+    const tutorPage = await fetch(BASE + '/tutor');
+    check('page /tutor 200', tutorPage.status === 200);
+    for (const [topic, cat] of [['Spanish Language','spanish'],['German Language','german'],['Pashto Language','pashto']]) {
+        const { status, data } = await post('/api/generate-level-questions', { topic, level: 1 });
+        check(`offline questions: ${topic}`, status === 200 && data.category === cat && data.questions.length === 5);
+    }
 } finally {
     server.kill();
 }

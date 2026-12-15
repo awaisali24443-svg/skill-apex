@@ -42,6 +42,9 @@ export const STUDY_TRACKS = [
     { name: 'CSS / PMS General Knowledge', description: 'Pakistan affairs, world GK and everyday science for civil service screening.', styleClass: 'topic-philosophy', interest: 'general' },
     { name: 'Urdu — ادب و قواعد', description: 'Iqbal, Ghalib, Faiz and Urdu grammar for board, CSS and LAT.', styleClass: 'topic-ecology', interest: 'general' },
     { name: 'Everyday Science', description: 'FPSC/KPPSC everyday science: body, inventions, units and space.', styleClass: 'topic-biology', interest: 'general' },
+    { name: 'Spanish Language', description: 'A1 Spanish: greetings, numbers, verbs and daily phrases.', styleClass: 'topic-arts', interest: 'language' },
+    { name: 'German Language', description: 'A1 German: greetings, articles, numbers and daily phrases.', styleClass: 'topic-space', interest: 'language' },
+    { name: 'Pashto Language', description: 'Everyday Pashto phrases with transliteration — our own language.', styleClass: 'topic-ecology', interest: 'language' },
 ];
 
 export async function fetchTopics() {

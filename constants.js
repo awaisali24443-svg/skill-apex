@@ -20,6 +20,7 @@ export const ROUTES = [
     { path: '/library', module: 'library', name: 'Library', icon: 'book', nav: true },
     { path: '/history', module: 'history', name: 'History', icon: 'archive', nav: true },
     { path: '/mock', module: 'mock', name: 'Mock Exams', icon: 'clock', nav: true },
+    { path: '/tutor', module: 'tutor', name: 'Personal Tutor', icon: 'book-open', nav: true },
     { path: '/leaderboard', module: 'leaderboard', name: 'Leaderboard', icon: 'award', nav: true },
     { path: '/profile', module: 'profile', name: 'Profile', icon: 'user', nav: true },
     { path: '/aural', module: 'aural', name: 'Aural Tutor', icon: 'mic', nav: true, fullBleed: true },

@@ -2691,5 +2691,795 @@
       "technicalInsight": "Iqbal's other Urdu collections: Bal-e-Jibril and Zarb-e-Kaleem.",
       "difficulty": 2
     }
+  ],
+  "spanish": [
+    {
+      "question": "How do you say 'hello' in Spanish?",
+      "options": [
+        "Hola",
+        "Adiós",
+        "Gracias",
+        "Por favor"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Hola' is the everyday Spanish greeting for hello.",
+      "technicalInsight": "Pronounced OH-lah; the h is silent.",
+      "difficulty": 1
+    },
+    {
+      "question": "What does 'gracias' mean?",
+      "options": [
+        "Goodbye",
+        "Thank you",
+        "Please",
+        "Good night"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Gracias' means thank you; the reply is 'de nada' (you're welcome).",
+      "technicalInsight": "Pronounced GRAH-see-ahs in most of Latin America.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which Spanish number is 'cinco'?",
+      "options": [
+        "Three",
+        "Four",
+        "Six",
+        "Five"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Uno, dos, tres, cuatro, cinco = 1, 2, 3, 4, 5.",
+      "technicalInsight": "'Cinco de Mayo' literally means the fifth of May.",
+      "difficulty": 1
+    },
+    {
+      "question": "How do you say 'good morning' in Spanish?",
+      "options": [
+        "Buenas noches",
+        "Hasta luego",
+        "Buenos días",
+        "De nada"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'Buenos días' is used in the morning; 'buenas tardes' in the afternoon.",
+      "technicalInsight": "Pronounced BWEH-nohs DEE-ahs.",
+      "difficulty": 1
+    },
+    {
+      "question": "Complete: Yo ___ estudiante. (I am a student)",
+      "options": [
+        "soy",
+        "eres",
+        "es",
+        "somos"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Soy' is the yo (I) form of ser, used for identity and profession.",
+      "technicalInsight": "Ser forms: soy, eres, es, somos, son.",
+      "difficulty": 2
+    },
+    {
+      "question": "What does '¿Cómo estás?' mean?",
+      "options": [
+        "Where are you?",
+        "What is your name?",
+        "How are you?",
+        "How old are you?"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'¿Cómo estás?' asks how someone is feeling, using estar.",
+      "technicalInsight": "Answer: 'Estoy bien' — I am well.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which word means 'water' in Spanish?",
+      "options": [
+        "Leche",
+        "Agua",
+        "Pan",
+        "Casa"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Agua' is water; 'leche' is milk and 'pan' is bread.",
+      "technicalInsight": "Pronounced AH-gwah.",
+      "difficulty": 1
+    },
+    {
+      "question": "How do you say 'mother' in Spanish?",
+      "options": [
+        "Padre",
+        "Hermano",
+        "Abuela",
+        "Madre"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "'Madre' is mother and 'padre' is father.",
+      "technicalInsight": "'Mamá' is the informal word, like mum.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which day is 'lunes'?",
+      "options": [
+        "Sunday",
+        "Friday",
+        "Monday",
+        "Wednesday"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Lunes is Monday; the week runs lunes, martes, miércoles, jueves, viernes.",
+      "technicalInsight": "Spanish days are not capitalised.",
+      "difficulty": 2
+    },
+    {
+      "question": "Complete: Ella ___ en casa. (She is at home)",
+      "options": [
+        "está",
+        "soy",
+        "eres",
+        "somos"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Está' is the ella (she) form of estar, used for location.",
+      "technicalInsight": "Remember: ser = identity, estar = state or place.",
+      "difficulty": 3
+    },
+    {
+      "question": "What does 'por favor' mean?",
+      "options": [
+        "Thank you",
+        "Excuse me",
+        "Goodbye",
+        "Please"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "'Por favor' means please, literally 'as a favour'.",
+      "technicalInsight": "Pronounced por fah-VOR.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which Spanish number is 'diez'?",
+      "options": [
+        "Eight",
+        "Ten",
+        "Twelve",
+        "Twenty"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "Seis, siete, ocho, nueve, diez = 6, 7, 8, 9, 10.",
+      "technicalInsight": "'Veinte' is twenty — do not confuse it with diez.",
+      "difficulty": 1
+    }
+  ],
+  "german": [
+    {
+      "question": "How do you say 'hello' in German?",
+      "options": [
+        "Hallo",
+        "Tschüss",
+        "Danke",
+        "Bitte"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Hallo' is the common German greeting; 'tschüss' means bye.",
+      "technicalInsight": "Pronounced HAH-loh.",
+      "difficulty": 1
+    },
+    {
+      "question": "What does 'danke' mean?",
+      "options": [
+        "Please",
+        "Thank you",
+        "Good morning",
+        "Excuse me"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Danke' means thank you; 'vielen Dank' is thank you very much.",
+      "technicalInsight": "Pronounced DAHN-keh.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which German number is 'fünf'?",
+      "options": [
+        "Three",
+        "Four",
+        "Six",
+        "Five"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Eins, zwei, drei, vier, fünf = 1, 2, 3, 4, 5.",
+      "technicalInsight": "The ü sounds like the 'u' in French 'tu'.",
+      "difficulty": 1
+    },
+    {
+      "question": "How do you say 'good morning' in German?",
+      "options": [
+        "Gute Nacht",
+        "Auf Wiedersehen",
+        "Guten Morgen",
+        "Willkommen"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'Guten Morgen' is good morning; 'gute Nacht' is good night.",
+      "technicalInsight": "Pronounced GOO-ten MOR-gen.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which article goes with 'Mann' (man)?",
+      "options": [
+        "der",
+        "die",
+        "das",
+        "den"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Der Mann' — masculine nouns take der in the nominative.",
+      "technicalInsight": "Articles: der (masculine), die (feminine), das (neuter).",
+      "difficulty": 2
+    },
+    {
+      "question": "Which article goes with 'Frau' (woman)?",
+      "options": [
+        "der",
+        "das",
+        "die",
+        "dem"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'Die Frau' — feminine nouns take die.",
+      "technicalInsight": "Plural nouns always take die too.",
+      "difficulty": 2
+    },
+    {
+      "question": "What does 'Wie geht es dir?' mean?",
+      "options": [
+        "Where do you live?",
+        "How are you?",
+        "What is your name?",
+        "How old are you?"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Wie geht es dir?' is the informal way to ask how someone is.",
+      "technicalInsight": "Answer: 'Mir geht es gut' — I am well.",
+      "difficulty": 2
+    },
+    {
+      "question": "Which word means 'water' in German?",
+      "options": [
+        "Milch",
+        "Brot",
+        "Haus",
+        "Wasser"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "'Das Wasser' is water; 'die Milch' is milk and 'das Brot' is bread.",
+      "technicalInsight": "Pronounced VAH-ser; German w sounds like English v.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which day is 'Montag'?",
+      "options": [
+        "Sunday",
+        "Friday",
+        "Monday",
+        "Thursday"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Montag is Monday; Dienstag, Mittwoch, Donnerstag, Freitag follow.",
+      "technicalInsight": "German nouns are always capitalised.",
+      "difficulty": 2
+    },
+    {
+      "question": "How do you say 'please' in German?",
+      "options": [
+        "bitte",
+        "danke",
+        "ja",
+        "nein"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Bitte' means please, and also you're welcome after danke.",
+      "technicalInsight": "Pronounced BIT-teh.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which German number is 'zehn'?",
+      "options": [
+        "Eight",
+        "Twelve",
+        "Twenty",
+        "Ten"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Sechs, sieben, acht, neun, zehn = 6, 7, 8, 9, 10.",
+      "technicalInsight": "Pronounced tsayn; German z sounds like ts.",
+      "difficulty": 1
+    },
+    {
+      "question": "What does 'Ich heiße Ahmed' mean?",
+      "options": [
+        "I live in Ahmed",
+        "My name is Ahmed",
+        "I am Ahmed years old",
+        "I like Ahmed"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Ich heiße...' is how you introduce your name in German.",
+      "technicalInsight": "Pronounced ikh HY-seh; ß sounds like ss.",
+      "difficulty": 3
+    }
+  ],
+  "french": [
+    {
+      "question": "How do you say 'hello' in French?",
+      "options": [
+        "Bonjour",
+        "Merci",
+        "Au revoir",
+        "S'il vous plaît"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Bonjour' means hello or good day.",
+      "technicalInsight": "Pronounced bon-ZHOOR; the n is nasal.",
+      "difficulty": 1
+    },
+    {
+      "question": "What does 'merci' mean?",
+      "options": [
+        "Please",
+        "Thank you",
+        "Goodbye",
+        "Sorry"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Merci' means thank you; 'merci beaucoup' is thank you very much.",
+      "technicalInsight": "Pronounced mair-SEE.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which French number is 'cinq'?",
+      "options": [
+        "Three",
+        "Four",
+        "Six",
+        "Five"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Un, deux, trois, quatre, cinq = 1, 2, 3, 4, 5.",
+      "technicalInsight": "Pronounced sank, with a nasal ending.",
+      "difficulty": 1
+    },
+    {
+      "question": "How do you say 'good evening' in French?",
+      "options": [
+        "Bonne nuit",
+        "À demain",
+        "Bonsoir",
+        "Bienvenue"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'Bonsoir' is good evening; 'bonne nuit' is good night before sleep.",
+      "technicalInsight": "Pronounced bon-SWAHR.",
+      "difficulty": 1
+    },
+    {
+      "question": "Complete: Je ___ étudiant. (I am a student)",
+      "options": [
+        "suis",
+        "es",
+        "est",
+        "sommes"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Je suis' means I am, from the verb être (to be).",
+      "technicalInsight": "Être: je suis, tu es, il/elle est, nous sommes.",
+      "difficulty": 2
+    },
+    {
+      "question": "Complete: J'___ un livre. (I have a book)",
+      "options": [
+        "suis",
+        "est",
+        "ai",
+        "as"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'J'ai' means I have, from avoir (to have).",
+      "technicalInsight": "Avoir: j'ai, tu as, il/elle a, nous avons.",
+      "difficulty": 3
+    },
+    {
+      "question": "What does 'Comment allez-vous?' mean?",
+      "options": [
+        "Where are you going?",
+        "How are you?",
+        "What is your name?",
+        "How much is it?"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Comment allez-vous?' is the formal way to ask how someone is.",
+      "technicalInsight": "Answer: 'Je vais bien' — I am well.",
+      "difficulty": 2
+    },
+    {
+      "question": "Which word means 'water' in French?",
+      "options": [
+        "Lait",
+        "Pain",
+        "Maison",
+        "Eau"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "'L'eau' is water; 'le lait' is milk and 'le pain' is bread.",
+      "technicalInsight": "'Eau' is pronounced simply oh.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which day is 'lundi'?",
+      "options": [
+        "Sunday",
+        "Friday",
+        "Monday",
+        "Wednesday"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "Lundi is Monday; mardi, mercredi, jeudi, vendredi follow.",
+      "technicalInsight": "French days are not capitalised.",
+      "difficulty": 2
+    },
+    {
+      "question": "How do you say 'mother' in French?",
+      "options": [
+        "mère",
+        "père",
+        "frère",
+        "sœur"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'La mère' is mother and 'le père' is father.",
+      "technicalInsight": "'Maman' is the informal word, like mum.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which French number is 'dix'?",
+      "options": [
+        "Eight",
+        "Twelve",
+        "Twenty",
+        "Ten"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "Six, sept, huit, neuf, dix = 6, 7, 8, 9, 10.",
+      "technicalInsight": "Pronounced deess.",
+      "difficulty": 1
+    },
+    {
+      "question": "What does 's'il vous plaît' mean?",
+      "options": [
+        "Thank you",
+        "Please",
+        "Excuse me",
+        "Goodbye"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'S'il vous plaît' is the formal word for please.",
+      "technicalInsight": "Informal form: s'il te plaît.",
+      "difficulty": 1
+    }
+  ],
+  "arabic": [
+    {
+      "question": "How do you say 'hello' in Arabic?",
+      "options": [
+        "مرحبا (marhaba)",
+        "شكرا (shukran)",
+        "نعم (na'am)",
+        "لا (la)"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Marhaba' is a common Arabic greeting meaning hello or welcome.",
+      "technicalInsight": "Pronounced mar-HA-ba.",
+      "difficulty": 1
+    },
+    {
+      "question": "What does شكرا (shukran) mean?",
+      "options": [
+        "Please",
+        "Thank you",
+        "Goodbye",
+        "Yes"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Shukran' means thank you.",
+      "technicalInsight": "Reply: عفوا ('afwan) — you're welcome.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which Arabic number is ثلاثة (thalatha)?",
+      "options": [
+        "One",
+        "Two",
+        "Four",
+        "Three"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "واحد (wahid) 1, اثنان (ithnan) 2, ثلاثة (thalatha) 3.",
+      "technicalInsight": "Pronounced tha-LA-tha.",
+      "difficulty": 1
+    },
+    {
+      "question": "How do you say 'good morning' in Arabic?",
+      "options": [
+        "مساء الخير (masa' al-khayr)",
+        "إلى اللقاء (ila al-liqa')",
+        "صباح الخير (sabah al-khayr)",
+        "كيف حالك (kayf halak)"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'Sabah al-khayr' means good morning, literally morning of goodness.",
+      "technicalInsight": "Reply: صباح النور (sabah an-nur) — morning of light.",
+      "difficulty": 1
+    },
+    {
+      "question": "What does كيف حالك؟ (kayf halak?) mean?",
+      "options": [
+        "How are you?",
+        "Where are you?",
+        "What is your name?",
+        "How old are you?"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Kayf halak?' asks how you are (to a man); 'kayf halik?' to a woman.",
+      "technicalInsight": "Answer: أنا بخير (ana bikhayr) — I am fine.",
+      "difficulty": 2
+    },
+    {
+      "question": "Which word means 'book' in Arabic?",
+      "options": [
+        "بيت (bayt)",
+        "مدرسة (madrasa)",
+        "كتاب (kitab)",
+        "ماء (ma')"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'Kitab' is book; 'bayt' is house and 'madrasa' is school.",
+      "technicalInsight": "Pronounced ki-TAB.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which word means 'water' in Arabic?",
+      "options": [
+        "خبز (khubz)",
+        "ماء (ma')",
+        "شاي (shay)",
+        "قهوة (qahwa)"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Ma'' is water; 'shay' is tea and 'qahwa' is coffee.",
+      "technicalInsight": "The final hamza gives a small glottal stop.",
+      "difficulty": 1
+    },
+    {
+      "question": "How do you say 'yes' in Arabic?",
+      "options": [
+        "لا (la)",
+        "من فضلك (min fadlik)",
+        "عفوا ('afwan)",
+        "نعم (na'am)"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "'Na'am' means yes and 'la' means no.",
+      "technicalInsight": "Pronounced NA-am.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which word means 'mother' in Arabic?",
+      "options": [
+        "أب (ab)",
+        "أخ (akh)",
+        "أم (umm)",
+        "أخت (ukht)"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'Umm' is mother and 'ab' is father.",
+      "technicalInsight": "'Ukh' sounds like ookh — brother.",
+      "difficulty": 2
+    },
+    {
+      "question": "What does من فضلك (min fadlik) mean?",
+      "options": [
+        "Please",
+        "Thank you",
+        "Excuse me",
+        "Welcome"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Min fadlik' means please (to a man); 'min fadliki' to a woman.",
+      "technicalInsight": "Pronounced min FAD-lik.",
+      "difficulty": 2
+    },
+    {
+      "question": "Which Arabic number is عشرة ('ashara)?",
+      "options": [
+        "Five",
+        "Seven",
+        "Twenty",
+        "Ten"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "'Ashara' is ten; خمسة (khamsa) is five.",
+      "technicalInsight": "Pronounced A-sha-ra.",
+      "difficulty": 2
+    },
+    {
+      "question": "What does إلى اللقاء (ila al-liqa') mean?",
+      "options": [
+        "Good morning",
+        "Goodbye",
+        "How are you?",
+        "Thank you"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Ila al-liqa'' means goodbye, literally until the meeting.",
+      "technicalInsight": "Pronounced EE-la al-li-QA.",
+      "difficulty": 3
+    }
+  ],
+  "pashto": [
+    {
+      "question": "What does سلام (salaam) mean in Pashto?",
+      "options": [
+        "Hello / peace",
+        "Thank you",
+        "Goodbye",
+        "Please"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Salaam' is the greeting of peace used across Pashto-speaking regions.",
+      "technicalInsight": "Full greeting: السلام علیکم (as-salaam alaikum).",
+      "difficulty": 1
+    },
+    {
+      "question": "How do you say 'thank you' in Pashto?",
+      "options": [
+        "هو (ho)",
+        "مننه (manana)",
+        "نه (na)",
+        "کور (kor)"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Manana' means thank you in Pashto.",
+      "technicalInsight": "Pronounced ma-NA-na; ډېره مننه (dera manana) = thank you very much.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which Pashto number is درې (dre)?",
+      "options": [
+        "One",
+        "Two",
+        "Four",
+        "Three"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "یو (yaw) 1, دوه (dwa) 2, درې (dre) 3.",
+      "technicalInsight": "Pronounced dray.",
+      "difficulty": 1
+    },
+    {
+      "question": "What does څنګه یې؟ (tsanga ye?) mean?",
+      "options": [
+        "Where are you?",
+        "What is your name?",
+        "How are you?",
+        "How old are you?"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'Tsanga ye?' asks how you are in Pashto.",
+      "technicalInsight": "Answer: ښه یم (kha yem) — I am well.",
+      "difficulty": 1
+    },
+    {
+      "question": "How do you say 'I am well' in Pashto?",
+      "options": [
+        "زه ښه یم (za kha yem)",
+        "زه دلته یم (za dalta yem)",
+        "زه هلته یم (za halta yem)",
+        "زه کور ته ځم (za kor ta dzam)"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Za kha yem' means I am well or I am fine.",
+      "technicalInsight": "ښه (kha) means good or well.",
+      "difficulty": 2
+    },
+    {
+      "question": "Which word means 'water' in Pashto?",
+      "options": [
+        "ډوډۍ (dodai)",
+        "چای (chai)",
+        "اوبه (oba)",
+        "کور (kor)"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'Oba' is water; 'dodai' is bread/food and 'chai' is tea.",
+      "technicalInsight": "Pronounced O-ba.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which word means 'mother' in Pashto?",
+      "options": [
+        "پلار (plaar)",
+        "مور (mor)",
+        "ورور (wror)",
+        "خور (khor)"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Mor' is mother and 'plaar' is father.",
+      "technicalInsight": "'Wror' is brother and 'khor' is sister.",
+      "difficulty": 1
+    },
+    {
+      "question": "How do you say 'welcome' in Pashto?",
+      "options": [
+        "مننه (manana)",
+        "سلام (salaam)",
+        "بخښنه غواړم (bakhshana ghwaram)",
+        "ښه راغلاست (kha raghlast)"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "'Kha raghlast' means welcome, literally may your coming be good.",
+      "technicalInsight": "Pronounced kha ra-ghlaast.",
+      "difficulty": 2
+    },
+    {
+      "question": "Which word means 'book' in Pashto?",
+      "options": [
+        "ښوونځی (showanzai)",
+        "کور (kor)",
+        "کتاب (kitaab)",
+        "اوبه (oba)"
+      ],
+      "correctAnswerIndex": 2,
+      "explanation": "'Kitaab' is book; 'showanzai' is school and 'kor' is house.",
+      "technicalInsight": "Pronounced ki-TAAB.",
+      "difficulty": 1
+    },
+    {
+      "question": "How do you say 'yes' in Pashto?",
+      "options": [
+        "هو (ho)",
+        "نه (na)",
+        "دلته (dalta)",
+        "هلته (halta)"
+      ],
+      "correctAnswerIndex": 0,
+      "explanation": "'Ho' means yes and 'na' means no.",
+      "technicalInsight": "Pronounced hoh.",
+      "difficulty": 1
+    },
+    {
+      "question": "Which Pashto number is لس (las)?",
+      "options": [
+        "Five",
+        "Seven",
+        "Twenty",
+        "Ten"
+      ],
+      "correctAnswerIndex": 3,
+      "explanation": "'Las' is ten; پنځه (pindza) is five.",
+      "technicalInsight": "Pronounced laas.",
+      "difficulty": 2
+    },
+    {
+      "question": "What does نوم دې څه دی؟ (noom de tsa de?) mean?",
+      "options": [
+        "Where do you live?",
+        "What is your name?",
+        "How are you?",
+        "Where are you going?"
+      ],
+      "correctAnswerIndex": 1,
+      "explanation": "'Noom de tsa de?' asks what your name is.",
+      "technicalInsight": "Answer: زما نوم ... دی (zama noom ... de) — my name is ...",
+      "difficulty": 3
+    }
   ]
 }

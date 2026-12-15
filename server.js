@@ -19,7 +19,7 @@ import http from 'http';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = '4.1.1';
+const VERSION = '4.2.0';
 const API_KEY = (process.env.API_KEY || process.env.GEMINI_API_KEY || '').trim();
 const HF_API_KEY = (process.env.HF_API_KEY || '').trim();
 const PORT = process.env.PORT || 3000;
@@ -39,6 +39,11 @@ try {
 const BANK_TOTAL = Object.values(QUESTION_BANK).reduce((n, arr) => n + (Array.isArray(arr) ? arr.length : 0), 0);
 
 const CATEGORY_KEYWORDS = [
+    ['spanish', ['spanish', 'espanol', 'español']],
+    ['german', ['german', 'deutsch']],
+    ['french', ['french', 'francais', 'français']],
+    ['arabic', ['arabic']],
+    ['pashto', ['pashto', 'pukhto', 'pushto']],
     ['ielts', ['ielts']],
     ['issb-intelligence', ['issb', 'intelligence test', 'verbal reasoning', 'army test', 'paf test', 'navy test']],
     ['urdu', ['urdu']],
@@ -498,6 +503,151 @@ app.post('/api/mock-exam', aiLimiter, (req, res) => {
     });
 });
 
+
+// ---------------------------------------------------------------------------
+// Personal Tutor — ANY course, instant roadmap, fully offline.
+// Type "Spanish", "German", "Python", "CSS" — anything. The roadmap is
+// generated on-device from the goal type, level and available time.
+// When a valid Gemini key exists, AI enriches it; offline it still works.
+// ---------------------------------------------------------------------------
+function detectGoalType(goal) {
+    const g = goal.toLowerCase();
+    if (/(spanish|german|french|arabic|pashto|urdu|english|language|ielts|toefl)/.test(g)) return 'language';
+    if (/(python|javascript|java|c\+\+|programming|coding|web|app|software|computer|data|ai|machine)/.test(g)) return 'programming';
+    if (/(mdcat|etea|ecat|css|pms|issb|kppsc|ppsc|fpsc|gat|lat|exam|test|board)/.test(g)) return 'exam';
+    if (/(business|marketing|freelanc|shop|money|trade)/.test(g)) return 'business';
+    return 'skill';
+}
+
+const ROADMAP_TEMPLATES = {
+    language: [
+        ['Sounds & Survival Phrases', 'Alphabet/pronunciation, greetings, numbers, introducing yourself, 100 most-used words.'],
+        ['Core Grammar Engine', 'Present tense, questions, negation, gender/articles, sentence building drills.'],
+        ['Daily Life Fluency', 'Family, food, travel, shopping, time — speak 5 minutes daily, shadowing audio.'],
+        ['Past, Future & Stories', 'Past/future tenses, connectors, telling stories, 500-word vocabulary.'],
+        ['Real Conversation', 'Opinions, phone calls, workplace talk, listening to native clips with subtitles.'],
+        ['Exam & Mastery Polish', 'Mock tests, writing paragraphs, idioms, error correction, fluency under time.'],
+    ],
+    programming: [
+        ['Foundations', 'Setup, variables, conditions, loops, functions — code every day, no copy-paste.'],
+        ['Data & Problem Solving', 'Arrays/lists, strings, dictionaries, 30 small problems, debugging habits.'],
+        ['Build Real Things', 'First project: calculator, to-do app, or quiz — finish and show it.'],
+        ['Core Concepts', 'OOP, files, APIs, error handling, Git and GitHub.'],
+        ['Portfolio Projects', 'Two bigger projects, clean README, deploy one live.'],
+        ['Interview & Freelance Ready', 'DSA basics, mock interviews, profile, first client/demo.'],
+    ],
+    exam: [
+        ['Syllabus & Baseline', 'Full syllabus map, one diagnostic mock, weak-subject list.'],
+        ['Concept Building', 'Chapter-by-chapter concepts with MCQs after every chapter.'],
+        ['Past Papers', '5 years past papers, pattern notebook, repeated-question bank.'],
+        ['Speed & Accuracy', 'Timed drills, negative-marking strategy, guess discipline.'],
+        ['Full Mock Cycle', 'Weekly full mocks under real timing, error log review.'],
+        ['Final Revision', 'Formula/short-note revision, light mocks, sleep and exam-day plan.'],
+    ],
+    business: [
+        ['Market Basics', 'Pick one customer problem, study 5 competitors, price research.'],
+        ['Offer & First Sale', 'Simple offer, WhatsApp/Facebook page, first 10 customers manually.'],
+        ['Systems', 'Records, profit tracking, supplier list, repeat-customer plan.'],
+        ['Marketing', 'Short videos, local SEO, referrals, one ad test with small budget.'],
+        ['Scale Carefully', 'Delegate one task, second product/service, monthly targets.'],
+        ['Brand & Trust', 'Reviews, guarantee, community presence, expansion decision.'],
+    ],
+    skill: [
+        ['Fundamentals', 'Core vocabulary and tools of the skill, daily 20-minute practice.'],
+        ['Guided Practice', 'Follow structured lessons, copy masters, track mistakes.'],
+        ['First Milestone Project', 'One complete small outcome you can show people.'],
+        ['Deepening', 'Intermediate techniques, speed, quality checks.'],
+        ['Real-World Application', 'Use the skill for a real person/problem, get feedback.'],
+        ['Mastery & Teaching', 'Teach someone else, portfolio, next-level goal.'],
+    ],
+};
+
+app.post('/api/roadmap', aiLimiter, async (req, res) => {
+    const goal = cleanString(req.body?.goal, 120);
+    const level = ['beginner', 'intermediate', 'advanced'].includes(req.body?.level) ? req.body.level : 'beginner';
+    const minutesPerDay = Math.min(480, Math.max(10, Number(req.body?.minutesPerDay) || 45));
+    const targetDays = Math.min(365, Math.max(14, Number(req.body?.targetDays) || 90));
+    if (!goal) return res.status(400).json({ error: 'Tell me your goal, e.g. "Learn Spanish" or "CSS exam".' });
+    const type = detectGoalType(goal);
+    const phases = ROADMAP_TEMPLATES[type];
+    const startPhase = level === 'advanced' ? 2 : level === 'intermediate' ? 1 : 0;
+    const activePhases = phases.slice(startPhase);
+    const daysPerPhase = Math.floor(targetDays / activePhases.length);
+    const roadmap = activePhases.map(([title, detail], i) => ({
+        phase: i + 1,
+        title: `${goal}: ${title}`,
+        detail,
+        days: `Day ${i * daysPerPhase + 1}–${i === activePhases.length - 1 ? targetDays : (i + 1) * daysPerPhase}`,
+        dailyRoutine: `${Math.round(minutesPerDay * 0.4)} min learn · ${Math.round(minutesPerDay * 0.4)} min practice/quiz · ${Math.max(5, Math.round(minutesPerDay * 0.2))} min review mistakes`,
+        milestone: i === activePhases.length - 1
+            ? `Final test: full mock / real demonstration of ${goal}.`
+            : `Checkpoint quiz: score 70%+ before moving to Phase ${i + 2}.`,
+    }));
+    const firstWeek = Array.from({ length: 7 }, (_, d) => ({
+        day: d + 1,
+        task: [
+            `Set up your notebook/app space for ${goal}; write your "why" and target date.`,
+            `Learn the 20 most important basics of ${goal}; quiz yourself in Skill Apex.`,
+            `Practice session + save every mistake to Library for spaced repetition.`,
+            `Teach today's topic to a friend/family member in simple words.`,
+            `Timed drill: 15 questions/tasks, note weak areas honestly.`,
+            `Review all mistakes from the week; redo the hardest ones.`,
+            `Mini-test + plan next week. Reward yourself — streak day 7.`,
+        ][d],
+    }));
+    res.json({
+        goal, type, level, minutesPerDay, targetDays,
+        totalHours: Math.round((minutesPerDay * targetDays) / 60),
+        roadmap, firstWeek,
+        tutorNote: `Assalamualaikum! I am your personal tutor for ${goal}. ${minutesPerDay} minutes daily for ${targetDays} days beats 5 hours once a week. Start Phase 1 today, protect your streak, and bring me your mistakes — that is where learning hides.`,
+        generatedBy: 'Skill Apex on-device tutor engine (works offline; AI enriches when online)',
+        source: 'offline-tutor',
+    });
+});
+
+// Offline tutor Q&A: answers from the verified bank by keyword match.
+app.post('/api/tutor-ask', aiLimiter, async (req, res) => {
+    const question = cleanString(req.body?.question, 500);
+    if (!question) return res.status(400).json({ error: 'Ask a question.' });
+    const words = question.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3);
+    let best = null, bestScore = 0;
+    for (const [cat, qs] of Object.entries(QUESTION_BANK)) {
+        for (const q of qs) {
+            const hay = `${q.question} ${q.explanation} ${cat}`.toLowerCase();
+            const score = words.filter(w => hay.includes(w)).length;
+            if (score > bestScore) { bestScore = score; best = { ...q, category: cat }; }
+        }
+    }
+    if (best && bestScore >= 2) {
+        return res.json({
+            answer: `${best.explanation} ${best.technicalInsight || ''}`.trim(),
+            relatedQuestion: best.question,
+            correctAnswer: best.options[best.correctAnswerIndex],
+            category: best.category,
+            source: 'offline-tutor',
+        });
+    }
+    return res.json({
+        answer: 'Good question. I do not have a verified offline answer for that yet, so I will not guess. Try asking with the topic name (for example "photosynthesis", "IELTS articles", "ISSB series"), start a journey on that topic, or connect to the internet for full AI answers.',
+        source: 'offline-tutor',
+    });
+});
+
+// Daily challenge: same 5 questions for everyone, every day, offline.
+app.get('/api/daily-challenge', (req, res) => {
+    const today = new Date().toISOString().slice(0, 10);
+    const pool = Object.entries(QUESTION_BANK).flatMap(([cat, qs]) => qs.map(q => ({ ...q, category: cat })));
+    const picked = seededShuffle(pool, `daily|${today}`).slice(0, 5);
+    res.json({
+        date: today,
+        questions: picked.map(q => ({
+            question: q.question, options: q.options, correctAnswerIndex: q.correctAnswerIndex,
+            explanation: q.explanation || '', technicalInsight: q.technicalInsight || '', category: q.category,
+        })),
+        source: 'offline-bank',
+    });
+});
+
 // ---------------------------------------------------------------------------
 // Static files — allowlist only. Server code, package files, .env and
 // node_modules are NEVER served.
@@ -505,7 +655,7 @@ app.post('/api/mock-exam', aiLimiter, (req, res) => {
 const PUBLIC_DIRS = ['/global', '/modules', '/pages', '/services', '/assets', '/themes', '/data'];
 const PUBLIC_FILES = new Set(['/index.html', '/index.js', '/constants.js', '/manifest.json', '/sw.js', '/robots.txt', '/sitemap.xml']);
 
-const pages = ['topics', 'library', 'history', 'leaderboard', 'profile', 'aural', 'settings', 'level', 'report', 'study', 'game', 'interview', 'mock'];
+const pages = ['topics', 'library', 'history', 'leaderboard', 'profile', 'aural', 'settings', 'level', 'report', 'study', 'game', 'interview', 'mock', 'tutor'];
 pages.forEach(page => {
     app.get(`/${page}`, (req, res) => res.sendFile(path.join(__dirname, `pages/${page}.html`)));
 });

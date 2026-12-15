@@ -1,0 +1,64 @@
+<div class="page-container">
+    <header class="page-header">
+        <h1 id="tutor-title">Personal Tutor — Learn Anything</h1>
+        <p>Spanish? German? Python? CSS? Type any goal. Your roadmap is generated instantly, even offline.</p>
+    </header>
+
+    <div class="card" style="padding:1.25rem;">
+        <label><strong>I want to learn…</strong></label>
+        <input id="tutor-goal" type="text" placeholder="e.g. Spanish language, German, Python, ISSB, freelancing"
+               style="width:100%;padding:0.8rem;margin:0.5rem 0;border-radius:10px;font-size:1rem;">
+        <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+            <select id="tutor-level" style="padding:0.7rem;border-radius:10px;">
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+            </select>
+            <select id="tutor-minutes" style="padding:0.7rem;border-radius:10px;">
+                <option value="30">30 min/day</option>
+                <option value="45" selected>45 min/day</option>
+                <option value="60">1 hour/day</option>
+                <option value="120">2 hours/day</option>
+            </select>
+            <select id="tutor-days" style="padding:0.7rem;border-radius:10px;">
+                <option value="30">30 days</option>
+                <option value="90" selected>90 days</option>
+                <option value="180">6 months</option>
+            </select>
+            <button id="tutor-generate" class="btn btn-primary">Generate My Roadmap</button>
+        </div>
+        <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin-top:0.8rem;">
+            <button class="btn tutor-chip">Spanish language</button>
+            <button class="btn tutor-chip">German language</button>
+            <button class="btn tutor-chip">Pashto language</button>
+            <button class="btn tutor-chip">Python programming</button>
+            <button class="btn tutor-chip">IELTS</button>
+            <button class="btn tutor-chip">ISSB</button>
+        </div>
+    </div>
+
+    <div id="tutor-roadmap" style="margin-top:1rem;"></div>
+
+    <div class="card" style="padding:1.25rem;margin-top:1rem;">
+        <h3>Ask Your Tutor (offline answers)</h3>
+        <div id="tutor-chat" style="display:grid;gap:0.6rem;margin:0.8rem 0;"></div>
+        <div style="display:flex;gap:0.5rem;">
+            <input id="tutor-question" type="text" placeholder="Ask anything from your subjects…"
+                   style="flex:1;padding:0.8rem;border-radius:10px;">
+            <button id="tutor-ask" class="btn btn-primary">Ask</button>
+        </div>
+    </div>
+
+    <div class="card" style="padding:1.25rem;margin-top:1rem;">
+        <h3>Daily Challenge & Flashcards</h3>
+        <p>Same 5 questions for every student today. Flip the card, say the answer, then check.</p>
+        <div id="flashcard" style="padding:1.5rem;border-radius:14px;background:var(--color-surface-hover,rgba(0,0,0,0.05));min-height:120px;cursor:pointer;"></div>
+        <div style="display:flex;gap:0.5rem;margin-top:0.8rem;">
+            <button id="flash-flip" class="btn">Flip Card</button>
+            <button id="flash-next" class="btn btn-primary">Next Card</button>
+            <button id="flash-speak" class="btn">🔊 Hear It</button>
+        </div>
+    </div>
+
+    <div id="expo-mode" style="display:none;margin-top:1rem;"></div>
+</div>
