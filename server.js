@@ -19,7 +19,7 @@ import http from 'http';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = '4.2.0';
+const VERSION = '4.2.1';
 const API_KEY = (process.env.API_KEY || process.env.GEMINI_API_KEY || '').trim();
 const HF_API_KEY = (process.env.HF_API_KEY || '').trim();
 const PORT = process.env.PORT || 3000;
@@ -161,22 +161,29 @@ async function callHuggingFace(prompt, schemaDescription) {
     return JSON.parse(cleanAIOutput(result[0]?.generated_text || ''));
 }
 
+let lastAIError = null;
+let lastAIModel = null;
 async function generateAIContent({ model, prompt, schema, schemaDescription }) {
     if (!ai && !HF_API_KEY) throw new Error('No AI key configured — offline bank will serve.');
     if (ai) {
-        try {
-            const response = await withTimeout(ai.models.generateContent({
-                model: model || 'gemini-2.5-flash-lite',
-                contents: prompt,
-                config: {
-                    systemInstruction: BASE_SYSTEM_INSTRUCTION,
-                    responseMimeType: 'application/json',
-                    responseSchema: schema,
-                },
-            }), AI_TIMEOUT_MS, 'Gemini');
-            return JSON.parse(cleanAIOutput(response.text));
-        } catch (geminiError) {
-            console.warn('Gemini unavailable, trying Hugging Face:', geminiError.message);
+        const models = [...new Set([model || 'gemini-2.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash-lite', 'gemini-2.0-flash'])];
+        for (const m of models) {
+            try {
+                const response = await withTimeout(ai.models.generateContent({
+                    model: m,
+                    contents: prompt,
+                    config: {
+                        systemInstruction: BASE_SYSTEM_INSTRUCTION,
+                        responseMimeType: 'application/json',
+                        responseSchema: schema,
+                    },
+                }), AI_TIMEOUT_MS, 'Gemini');
+                lastAIError = null; lastAIModel = m;
+                return JSON.parse(cleanAIOutput(response.text));
+            } catch (geminiError) {
+                lastAIError = `${m}: ${String(geminiError.message || geminiError).slice(0, 180)}`;
+                console.warn('Gemini model failed:', lastAIError);
+            }
         }
     }
     return callHuggingFace(prompt, schemaDescription);
@@ -250,6 +257,10 @@ app.get('/api/health', (req, res) => res.json(healthPayload()));
 const voiceLimiter = rateLimit({
     windowMs: 15 * 60 * 1000, limit: 10, standardHeaders: true, legacyHeaders: false,
     message: { error: 'Voice session limit reached. Please wait a few minutes.' },
+});
+
+app.get('/api/ai-status', (req, res) => {
+    res.json({ aiConfigured: Boolean(ai), lastAIModel, lastAIError });
 });
 app.post('/api/voice-token', voiceLimiter, async (req, res) => {
     if (!ai) return res.status(503).json({ error: 'Voice tutor needs a Gemini API key on the server (API_KEY). Quizzes and mock exams work offline.' });
