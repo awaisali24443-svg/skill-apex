@@ -42,6 +42,7 @@ export const STUDY_TRACKS = [
     { name: 'CSS / PMS General Knowledge', description: 'Pakistan affairs, world GK and everyday science for civil service screening.', styleClass: 'topic-philosophy', interest: 'general' },
     { name: 'Urdu — ادب و قواعد', description: 'Iqbal, Ghalib, Faiz and Urdu grammar for board, CSS and LAT.', styleClass: 'topic-ecology', interest: 'general' },
     { name: 'Everyday Science', description: 'FPSC/KPPSC everyday science: body, inventions, units and space.', styleClass: 'topic-biology', interest: 'general' },
+    { name: 'Board 9-12 (BISE KP)', description: 'Matric & FSc board MCQs: Maths, Physics, Chemistry, Biology, English, Pak Studies.', styleClass: 'topic-programming', interest: 'exam' },
     { name: 'Spanish Language', description: 'A1 Spanish: greetings, numbers, verbs and daily phrases.', styleClass: 'topic-arts', interest: 'language' },
     { name: 'German Language', description: 'A1 German: greetings, articles, numbers and daily phrases.', styleClass: 'topic-space', interest: 'language' },
     { name: 'Pashto Language', description: 'Everyday Pashto phrases with transliteration — our own language.', styleClass: 'topic-ecology', interest: 'language' },
@@ -109,10 +110,27 @@ export async function getAIClient() {
 export async function fetchExams() {
     try {
         const res = await fetch(`${API_BASE_URL}/exams`);
-        return res.ok ? (await res.json()).exams : [];
-    } catch (e) { return []; }
+        if (res.ok) {
+            const exams = (await res.json()).exams;
+            try { localStorage.setItem('kt-exams-cache', JSON.stringify(exams)); } catch (_) {}
+            return exams;
+        }
+        throw new Error('exams unavailable');
+    } catch (e) {
+        try { return JSON.parse(localStorage.getItem('kt-exams-cache') || '[]'); } catch (_) { return []; }
+    }
 }
 
 export async function startMockExam(exam) {
-    return await postToServer('/mock-exam', { exam });
+    const data = await postToServer('/mock-exam', { exam });
+    if (data && data.questions?.length) {
+        try { localStorage.setItem(`kt-mock-cache-${exam}`, JSON.stringify(data)); } catch (_) {}
+        return data;
+    }
+    // Offline: reuse the last downloaded paper for this exam.
+    try {
+        const cached = JSON.parse(localStorage.getItem(`kt-mock-cache-${exam}`) || 'null');
+        if (cached) return { ...cached, offline: true };
+    } catch (_) {}
+    return data;
 }

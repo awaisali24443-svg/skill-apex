@@ -100,6 +100,15 @@ try {
         const { status, data } = await post('/api/generate-level-questions', { topic, level: 1 });
         check(`offline questions: ${topic}`, status === 200 && data.category === cat && data.questions.length === 5);
     }
+    const wat = await fetch(BASE + '/api/wat').then(r => r.json());
+    check('WAT trainer 20 words 15s', wat.words?.length === 20 && wat.secondsPerWord === 15);
+    const grade = await post('/api/ielts-grade', { essay: 'Education is very important for every country. However, many students in Pakistan face problems because schools are far from their homes. Moreover, poor families cannot buy books for their children. Therefore, the government should build more schools in villages. For example, in Shabqadar many girls leave education after matric because there is no college near them. In addition, teachers should be trained properly so that students learn modern skills. Furthermore, technology can help students study at home through mobile phones. On the other hand, technology alone cannot replace a good teacher. Consequently, both teachers and technology are needed together. In conclusion, education is the key to a bright future for Pakistan and every student deserves a fair chance to learn and succeed in life today.' });
+    check('IELTS grader returns band', grade.status === 200 && typeof grade.data.overallBand === 'number');
+    check('IELTS grader rejects short essay', (await post('/api/ielts-grade', { essay: 'too short' })).status === 400);
+    const joinRes = await fetch(BASE + '/join/abc123', { redirect: 'manual' });
+    check('join link redirects home', joinRes.status === 302);
+    const bankRes = await fetch(BASE + '/data/question-bank.json');
+    check('question bank NOT public', bankRes.status === 404);
 } finally {
     server.kill();
 }

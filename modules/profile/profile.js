@@ -7,8 +7,8 @@ import * as vfxService from '../../services/vfxService.js';
 let elements = {};
 
 function generateAvatarHTML(photoURL, name) {
-    if (photoURL) {
-        return `<img src="${photoURL}" alt="Profile" class="avatar-img">`;
+    if (photoURL && /^https:\/\//.test(photoURL)) {
+        return `<img src="${photoURL.replace(/"/g, '%22')}" alt="Profile" class="avatar-img">`;
     }
     
     // Generate a consistent color based on name

@@ -246,3 +246,12 @@ body.low-perf .new-quiz-footer {
     animation: spin 0.8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
+
+
+/* Accessibility pass v4.5 */
+:focus-visible { outline: 3px solid var(--color-primary, #7c3aed); outline-offset: 2px; }
+button, .btn, a.sidebar-link { min-height: 44px; }
+@media (max-width: 640px) {
+    .page-container { padding: 0.75rem !important; }
+    h1 { font-size: 1.5rem; }
+}

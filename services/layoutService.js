@@ -11,6 +11,9 @@ import * as soundService from './soundService.js';
  * Initializes the common layout shell for an MPA page.
  */
 export async function initPageShell(options = { fullBleed: false }) {
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
     // 1. Setup Shell HTML Structure
     if (!document.getElementById('global-background')) {
         document.body.insertAdjacentHTML('afterbegin', `

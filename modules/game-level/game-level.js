@@ -156,7 +156,7 @@ async function finishLevel() {
         </div>
     `;
     
-    document.getElementById('finish-btn').onclick = () => window.location.hash = '#/topics';
+    document.getElementById('finish-btn').onclick = () => window.location.href = '/topics';
     
     const shareBtn = document.getElementById('share-victory-btn');
     if (shareBtn) {
@@ -178,6 +178,6 @@ async function finishLevel() {
 export function init() {
     const state = stateService.getState();
     levelContext = state.navigationContext;
-    if (!levelContext.topic) return window.location.hash = '#/topics';
+    if (!levelContext.topic) return window.location.href = '/topics';
     startLevel();
 }

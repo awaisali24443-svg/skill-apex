@@ -27,6 +27,8 @@ export async function init() {
         if (++titleTaps >= 5) { titleTaps = 0; toggleExpoMode(); }
     };
 
+    document.getElementById('wat-start').onclick = startWat;
+    document.getElementById('ielts-grade-btn').onclick = gradeEssay;
     await loadFlashcards();
     document.getElementById('flash-flip').onclick = () => { flipped = !flipped; renderCard(); };
     document.getElementById('flashcard').onclick = () => { flipped = !flipped; renderCard(); };
@@ -147,4 +149,59 @@ async function toggleExpoMode() {
 
 export function destroy() {
     if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+
+
+let watWords = [], watIndex = 0, watTimer = null, watAnswers = [];
+async function startWat() {
+    const data = await fetch('/api/wat').then(r => r.ok ? r.json() : null).catch(() => null);
+    watWords = data?.words || ['Courage','Mother','Failure','Leader','Pakistan','Hope','Duty','Victory','Truth','Dream'];
+    watIndex = 0; watAnswers = [];
+    showWatWord();
+}
+function showWatWord() {
+    const area = document.getElementById('wat-area');
+    if (watIndex >= watWords.length) {
+        clearInterval(watTimer);
+        area.innerHTML = `<p><strong>WAT complete: ${watAnswers.filter(a => a.trim()).length}/${watWords.length} sentences.</strong></p>` +
+            watWords.map((w, i) => `<p style="margin:0.25rem 0;"><strong>${esc(w)}:</strong> ${esc(watAnswers[i] || '— blank —')}</p>`).join('') +
+            '<p>Officer tip: positive, action-based sentences. Never write negative or passive lines.</p>';
+        return;
+    }
+    let seconds = 15;
+    area.innerHTML = `
+        <p style="opacity:0.75;">Word ${watIndex + 1}/${watWords.length} · <span id="wat-clock">15</span>s</p>
+        <h2 style="font-size:2.2rem;margin:0.4rem 0;">${esc(watWords[watIndex])}</h2>
+        <input id="wat-input" type="text" placeholder="Write your sentence fast…" style="width:100%;padding:0.8rem;border-radius:10px;">
+        <button id="wat-next" class="btn btn-primary" style="margin-top:0.6rem;">Next Word</button>`;
+    const input = document.getElementById('wat-input');
+    input.focus();
+    const advance = () => { clearInterval(watTimer); watAnswers[watIndex] = input.value; watIndex++; showWatWord(); };
+    document.getElementById('wat-next').onclick = advance;
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') advance(); });
+    clearInterval(watTimer);
+    watTimer = setInterval(() => {
+        seconds--;
+        const clock = document.getElementById('wat-clock');
+        if (clock) clock.textContent = seconds;
+        if (seconds <= 0) advance();
+    }, 1000);
+}
+
+async function gradeEssay() {
+    const essay = document.getElementById('ielts-essay').value.trim();
+    const box = document.getElementById('ielts-result');
+    if (essay.split(/\s+/).length < 40) { box.textContent = 'Write at least 40 words first.'; return; }
+    box.textContent = 'Grading…';
+    const data = await fetch('/api/ielts-grade', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ essay }),
+    }).then(r => r.ok ? r.json() : null).catch(() => null);
+    if (!data) { box.textContent = 'Grader unavailable offline for long essays — try again with internet.'; return; }
+    box.innerHTML = `
+        <h3>Overall Band: ${data.overallBand}</h3>
+        <p>Task Response ${data.taskResponse} · Coherence ${data.coherence} · Vocabulary ${data.vocabulary} · Grammar ${data.grammar}</p>
+        <p><strong>Strengths:</strong></p>${(data.strengths || []).map(s => `<p style="margin:0.2rem 0;">✅ ${esc(s)}</p>`).join('')}
+        <p><strong>Fix these:</strong></p>${(data.fixes || []).map(s => `<p style="margin:0.2rem 0;">🔧 ${esc(s)}</p>`).join('')}
+        <p style="opacity:0.7;font-size:0.85rem;">${data.source === 'ai' ? 'Graded by AI' : 'Offline estimate — connect for full AI grading'}</p>`;
 }

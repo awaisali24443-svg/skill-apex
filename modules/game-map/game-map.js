@@ -1,3 +1,4 @@
+const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 import * as learningPathService from '../../services/learningPathService.js';
 import * as stateService from '../../services/stateService.js';
@@ -81,7 +82,7 @@ function navigateToLevel(level) {
         isBoss: isBoss,
         totalLevels: journey.totalLevels,
     });
-    window.location.hash = '#/level';
+    window.location.href = '/level';
 }
 
 function handleInteraction(event) {
@@ -152,7 +153,7 @@ function handleNextChapter() {
 }
 
 function handleFooterBackClick() {
-    window.location.hash = '#/topics';
+    window.location.href = '/topics';
 }
 
 function handleFooterPrimaryClick() {
@@ -175,7 +176,7 @@ export async function init() {
 
     if (!topic) {
         console.error("No topic found for game map, redirecting.");
-        window.location.hash = '/topics';
+        window.location.href = '/topics';
         return;
     }
     
@@ -232,7 +233,7 @@ export async function init() {
 
     } catch (error) {
         console.error('Failed to initialize journey:', error);
-        elements.loadingState.innerHTML = `<p class="error-message">Could not create journey: ${error.message}</p><a href="#/topics" class="btn">Back to Topics</a>`;
+        elements.loadingState.innerHTML = `<p class="error-message">Could not create journey: ${escHtml(error.message)}</p><a href="/topics" class="btn">Back to Topics</a>`;
         elements.skeletonState.style.display = 'none';
     }
 }

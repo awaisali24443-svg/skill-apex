@@ -89,7 +89,7 @@ export function init() {
     const container = document.getElementById('auth-container');
     if (!container) return;
 
-    fetch('./modules/auth/auth.html')
+    fetch('/modules/auth/auth.html')
         .then(res => res.text())
         .then(html => {
             container.innerHTML = html;

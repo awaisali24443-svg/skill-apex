@@ -63,7 +63,7 @@ export function init() {
     studyBtn = document.getElementById('study-btn');
     studyBtn.addEventListener('click', () => {
         if (!studyBtn.disabled) {
-            window.location.hash = '/study';
+            window.location.href = '/study';
         }
     });
 

@@ -1,8 +1,7 @@
-
 {
     "name": "Knowledge Tester",
-    "short_name": "Knowledge Tester",
-    "description": "A streamlined, AI-powered quiz application to forge new skills instantly.",
+    "short_name": "Knowledge",
+    "description": "AI personal tutor and exam trainer for Pakistan \u2014 MDCAT, ETEA, IELTS, ISSB, Board. Works offline.",
     "start_url": "/",
     "display": "standalone",
     "background_color": "#0c0e1a",
@@ -16,7 +15,8 @@
         {
             "src": "assets/images/icon-512.png",
             "sizes": "512x512",
-            "type": "image/png"
+            "type": "image/png",
+            "purpose": "any maskable"
         }
     ]
 }

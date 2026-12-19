@@ -1,3 +1,4 @@
+const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 
 
@@ -71,7 +72,7 @@ function render() {
                     errorExpDiv.style.padding = '10px';
                     errorExpDiv.style.marginTop = '10px';
                     errorExpDiv.style.borderRadius = 'var(--border-radius)';
-                    errorExpDiv.innerHTML = `<strong>AI Analysis:</strong> ${result.explanation}`;
+                    errorExpDiv.innerHTML = `<strong>AI Analysis:</strong> ${escHtml(result.explanation)}`;
                     
                     itemEl.querySelector('.review-explanation').appendChild(errorExpDiv);
                     explainBtn.remove();
@@ -101,7 +102,7 @@ function render() {
                 iconHtml = `<svg class="icon" style="color: var(--color-text-secondary);"><use href="assets/icons/feather-sprite.svg#circle"/></svg>`;
             }
             
-            optionEl.innerHTML = `${iconHtml} <span>${optionText}</span>`;
+            optionEl.innerHTML = `${iconHtml} <span>${escHtml(optionText)}</span>`;
             optionsContainer.appendChild(optionEl);
         });
 
@@ -114,7 +115,7 @@ export function init() {
     context = navigationContext;
 
     if (!context || !context.questions || !context.userAnswers) {
-        window.location.hash = '/';
+        window.location.href = '/';
         return;
     }
 

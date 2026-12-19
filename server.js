@@ -19,7 +19,7 @@ import http from 'http';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = '4.4.0';
+const VERSION = '4.5.0';
 const API_KEY = (process.env.API_KEY || process.env.GEMINI_API_KEY || '').trim();
 const HF_API_KEY = (process.env.HF_API_KEY || '').trim();
 const PORT = process.env.PORT || 3000;
@@ -39,6 +39,7 @@ try {
 const BANK_TOTAL = Object.values(QUESTION_BANK).reduce((n, arr) => n + (Array.isArray(arr) ? arr.length : 0), 0);
 
 const CATEGORY_KEYWORDS = [
+    ['board-9-12', ['board', 'matric', 'fsc', 'bise', 'class 9', 'class 10', 'class 11', 'class 12']],
     ['spanish', ['spanish', 'espanol', 'español']],
     ['german', ['german', 'deutsch']],
     ['french', ['french', 'francais', 'français']],
@@ -161,9 +162,12 @@ async function callHuggingFace(prompt, schemaDescription) {
     return JSON.parse(cleanAIOutput(result[0]?.generated_text || ''));
 }
 
+const aiCache = new Map();
 let lastAIError = null;
 let lastAIModel = null;
 async function generateAIContent({ model, prompt, schema, schemaDescription }) {
+    const cacheKey = prompt.slice(0, 300);
+    if (aiCache.has(cacheKey)) return aiCache.get(cacheKey);
     if (!ai && !HF_API_KEY) throw new Error('No AI key configured — offline bank will serve.');
     if (ai) {
         const models = [...new Set(['gemini-3.8-flash', model || 'gemini-2.5-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'])];
@@ -179,7 +183,10 @@ async function generateAIContent({ model, prompt, schema, schemaDescription }) {
                     },
                 }), AI_TIMEOUT_MS, 'Gemini');
                 lastAIError = null; lastAIModel = m;
-                return JSON.parse(cleanAIOutput(response.text));
+                const parsed = JSON.parse(cleanAIOutput(response.text));
+                if (aiCache.size > 200) aiCache.clear();
+                aiCache.set(cacheKey, parsed);
+                return parsed;
             } catch (geminiError) {
                 lastAIError = `${m}: ${String(geminiError.message || geminiError).slice(0, 180)}`;
                 console.warn('Gemini model failed:', lastAIError);
@@ -211,6 +218,8 @@ app.use((req, res, next) => {
     res.setHeader('X-Frame-Options', 'SAMEORIGIN');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     res.setHeader('Permissions-Policy', 'microphone=(self), camera=(), geolocation=()');
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    res.setHeader('Content-Security-Policy', "default-src 'self'; script-src 'self' 'unsafe-inline' https://aistudiocdn.com https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebase.com wss://*.googleapis.com https://aistudiocdn.com; media-src 'self' blob:; worker-src 'self' blob:; frame-src https://accounts.google.com https://*.firebaseapp.com; object-src 'none'; base-uri 'self'");
     next();
 });
 
@@ -660,11 +669,72 @@ app.get('/api/daily-challenge', (req, res) => {
     });
 });
 
+
+// Recruiter/share join link landing.
+app.get('/join/:id', (req, res) => {
+    res.redirect('/?ref=' + encodeURIComponent(String(req.params.id).slice(0, 40)));
+});
+
+// ISSB Word Association Test trainer: 20 words, 15 seconds each (real pattern: 100 words).
+const WAT_WORDS = ['Courage','Mother','Failure','Leader','Pakistan','Fear','Friend','Duty','Success','Enemy','Sacrifice','Hope','Discipline','Anger','Victory','Help','Truth','War','Peace','Dream','Honest','Brave','Team','Sacrifice','Future','Respect','Challenge','Trust','Freedom','Responsibility'];
+app.get('/api/wat', (req, res) => {
+    const seed = new Date().toISOString().slice(0, 10) + '|' + Math.floor(Date.now() / 60000);
+    const words = seededShuffle(WAT_WORDS, seed).slice(0, 20);
+    res.json({ words, secondsPerWord: 15, totalWords: 20,
+        note: 'Real ISSB WAT: 100 words, 15 seconds each. Write a positive, short sentence for every word.' });
+});
+
+// IELTS Writing grader: AI when available, honest offline heuristics otherwise.
+app.post('/api/ielts-grade', aiLimiter, async (req, res) => {
+    const essay = cleanString(req.body?.essay, 6000);
+    const task = cleanString(req.body?.task, 500) || 'IELTS Writing Task 2 essay';
+    if (!essay || essay.split(/\s+/).length < 40) {
+        return res.status(400).json({ error: 'Write at least 40 words so I can grade your essay.' });
+    }
+    try {
+        const result = await generateAIContent({
+            model: 'gemini-2.5-flash',
+            prompt: `Grade this IELTS essay for task: "${task}". Essay: """${essay}""" Give band scores 0-9 for Task Response, Coherence, Vocabulary, Grammar, overall band, 3 strengths, 3 fixes with corrected examples.`,
+            schemaDescription: 'Object: overallBand number, taskResponse number, coherence number, vocabulary number, grammar number, strengths array of 3 strings, fixes array of 3 strings.',
+            schema: { type: Type.OBJECT, properties: {
+                overallBand: { type: Type.NUMBER }, taskResponse: { type: Type.NUMBER },
+                coherence: { type: Type.NUMBER }, vocabulary: { type: Type.NUMBER }, grammar: { type: Type.NUMBER },
+                strengths: { type: Type.ARRAY, items: { type: Type.STRING } },
+                fixes: { type: Type.ARRAY, items: { type: Type.STRING } },
+            } },
+        });
+        if (result && typeof result.overallBand === 'number') return res.json({ ...result, source: 'ai' });
+        throw new Error('invalid grade');
+    } catch (_) {
+        const words = essay.split(/\s+/).filter(Boolean);
+        const sentences = essay.split(/[.!?]+/).filter(s => s.trim().length > 3);
+        const avgSentence = words.length / Math.max(1, sentences.length);
+        const unique = new Set(words.map(w => w.toLowerCase().replace(/[^a-z]/g, ''))).size;
+        const vocabRatio = unique / Math.max(1, words.length);
+        const linking = (essay.match(/\b(however|moreover|furthermore|therefore|consequently|in conclusion|firstly|secondly|for example|in addition|on the other hand)\b/gi) || []).length;
+        let band = 5.0;
+        if (words.length >= 250) band += 0.5;
+        if (avgSentence >= 14 && avgSentence <= 24) band += 0.5;
+        if (vocabRatio > 0.45) band += 0.5;
+        if (linking >= 4) band += 0.5;
+        band = Math.min(7.5, band);
+        return res.json({
+            overallBand: band, taskResponse: band, coherence: linking >= 4 ? band + 0.5 : band - 0.5,
+            vocabulary: vocabRatio > 0.45 ? band + 0.5 : band - 0.5, grammar: band,
+            strengths: [`${words.length} words written`, `${linking} linking words used`, `Vocabulary variety ${Math.round(vocabRatio * 100)}% unique words`],
+            fixes: [words.length < 250 ? 'Write 250+ words for Task 2 (under-length loses marks).' : 'Add one specific example per main point.',
+                    linking < 4 ? 'Use linking words: However, Moreover, Therefore, In conclusion.' : 'Vary sentence openings — do not start every sentence the same way.',
+                    'Check subject-verb agreement and articles (a/the) in every sentence.'],
+            source: 'offline-heuristics',
+        });
+    }
+});
+
 // ---------------------------------------------------------------------------
 // Static files — allowlist only. Server code, package files, .env and
 // node_modules are NEVER served.
 // ---------------------------------------------------------------------------
-const PUBLIC_DIRS = ['/global', '/modules', '/pages', '/services', '/assets', '/themes', '/data'];
+const PUBLIC_DIRS = ['/global', '/modules', '/pages', '/services', '/assets', '/themes'];
 const PUBLIC_FILES = new Set(['/index.html', '/index.js', '/constants.js', '/manifest.json', '/sw.js', '/robots.txt', '/sitemap.xml']);
 
 const pages = ['topics', 'library', 'history', 'leaderboard', 'profile', 'aural', 'settings', 'level', 'report', 'study', 'game', 'interview', 'mock', 'tutor'];
@@ -689,6 +759,10 @@ app.use((err, req, res, next) => {
     return res.status(500).json({ error: 'Server error.' });
 });
 
+// Keep-alive: Render free tier sleeps after ~15 min idle; self-ping keeps expo demo instant.
+if (process.env.RENDER_EXTERNAL_URL) {
+    setInterval(() => { fetch(process.env.RENDER_EXTERNAL_URL + '/api/health').catch(() => {}); }, 10 * 60 * 1000);
+}
 server.listen(PORT, () => console.log(
     `Knowledge Tester v${VERSION} online on port ${PORT} | AI: ${ai ? 'Gemini' : HF_API_KEY ? 'Hugging Face' : 'offline bank'} | Offline questions: ${BANK_TOTAL}`
 ));

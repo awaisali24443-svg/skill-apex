@@ -117,7 +117,7 @@ async function handleCompletion(result) {
             level: journey.currentLevel, 
             journeyId: journey.id 
         });
-        window.location.hash = '#/level';
+        window.location.href = '/level';
     }, 3000);
 }
 
@@ -150,7 +150,7 @@ export function init() {
     });
 
     elements.exitBtn.addEventListener('click', () => {
-        window.location.hash = '#/topics';
+        window.location.href = '/topics';
     });
 }
 

@@ -192,13 +192,13 @@ function handleTopicSelection(topicName) {
             styleClass: topicData.styleClass 
         }).then(() => {
             stateService.setNavigationContext({ topic: topicName });
-            window.location.hash = `#/game/${encodeURIComponent(topicName)}`;
+            window.location.href = `/game?topic=${encodeURIComponent(topicName)}`;
         });
         return;
     }
 
     stateService.setNavigationContext({ topic: topicName });
-    window.location.hash = `#/game/${encodeURIComponent(topicName)}`;
+    window.location.href = `/game?topic=${encodeURIComponent(topicName)}`;
 }
 
 function handleGridInteraction(event) {
@@ -360,7 +360,7 @@ function handleInterviewStart() {
         stateService.setNavigationContext({ interviewTopic: null });
     }
     
-    window.location.hash = '#/interview';
+    window.location.href = '/interview';
 }
 
 

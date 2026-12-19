@@ -1,3 +1,4 @@
+const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 import * as historyService from '../../services/historyService.js';
 import { showConfirmationModal } from '../../services/modalService.js';
@@ -106,7 +107,7 @@ function showTranscript(item) {
         item.transcript.forEach(msg => {
             const div = document.createElement('div');
             div.className = `transcript-line ${msg.sender}`;
-            div.innerHTML = `<span class="transcript-label">${msg.sender === 'user' ? 'You' : 'AI Tutor'}</span>${msg.text}`;
+            div.innerHTML = `<span class="transcript-label">${msg.sender === 'user' ? 'You' : 'AI Tutor'}</span>${escHtml(msg.text)}`;
             transcriptBody.appendChild(div);
         });
     } else {
@@ -123,7 +124,7 @@ function handleGridClick(event) {
             const topic = historyCard.dataset.topic;
             if (topic) {
                 stateService.setNavigationContext({ topic });
-                window.location.hash = `#/game/${encodeURIComponent(topic)}`;
+                window.location.href = `/game?topic=${encodeURIComponent(topic)}`;
             }
         }
         return;

@@ -125,7 +125,7 @@ async function handleChangeInterest() {
         learningPathService.clearUserInterest();
         showToast('Interest reset. Redirecting to home...', 'success');
         setTimeout(() => {
-            window.location.hash = '/';
+            window.location.href = '/';
             window.location.reload();
         }, 1000);
     }
