@@ -19,7 +19,7 @@ import http from 'http';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = '4.2.2';
+const VERSION = '4.2.3';
 const API_KEY = (process.env.API_KEY || process.env.GEMINI_API_KEY || '').trim();
 const HF_API_KEY = (process.env.HF_API_KEY || '').trim();
 const PORT = process.env.PORT || 3000;
@@ -166,7 +166,7 @@ let lastAIModel = null;
 async function generateAIContent({ model, prompt, schema, schemaDescription }) {
     if (!ai && !HF_API_KEY) throw new Error('No AI key configured — offline bank will serve.');
     if (ai) {
-        const models = [...new Set([model || 'gemini-2.5-flash-lite', 'gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.0-flash-lite', 'gemini-2.0-flash'])];
+        const models = [...new Set(['gemini-3.8-flash', model || 'gemini-2.5-flash', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'])];
         for (const m of models) {
             try {
                 const response = await withTimeout(ai.models.generateContent({
