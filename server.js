@@ -19,7 +19,7 @@ import http from 'http';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = '4.2.1';
+const VERSION = '4.2.2';
 const API_KEY = (process.env.API_KEY || process.env.GEMINI_API_KEY || '').trim();
 const HF_API_KEY = (process.env.HF_API_KEY || '').trim();
 const PORT = process.env.PORT || 3000;
@@ -629,7 +629,7 @@ app.post('/api/tutor-ask', aiLimiter, async (req, res) => {
             if (score > bestScore) { bestScore = score; best = { ...q, category: cat }; }
         }
     }
-    if (best && bestScore >= 2) {
+    if (best && (bestScore >= 2 || (bestScore === 1 && words.some(w => w.length >= 6)))) {
         return res.json({
             answer: `${best.explanation} ${best.technicalInsight || ''}`.trim(),
             relatedQuestion: best.question,
