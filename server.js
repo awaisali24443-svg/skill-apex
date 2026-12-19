@@ -19,7 +19,7 @@ import http from 'http';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = '4.2.3';
+const VERSION = '4.2.4';
 const API_KEY = (process.env.API_KEY || process.env.GEMINI_API_KEY || '').trim();
 const HF_API_KEY = (process.env.HF_API_KEY || '').trim();
 const PORT = process.env.PORT || 3000;
@@ -620,7 +620,8 @@ app.post('/api/roadmap', aiLimiter, async (req, res) => {
 app.post('/api/tutor-ask', aiLimiter, async (req, res) => {
     const question = cleanString(req.body?.question, 500);
     if (!question) return res.status(400).json({ error: 'Ask a question.' });
-    const words = question.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3);
+    const STOP = new Set(['what','when','where','which','whom','whose','with','from','that','this','there','their','about','explain','define','meaning','please','tell','give','does','have','will','would','should','could','into','than','then','them','they','your','yours']);
+    const words = question.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3 && !STOP.has(w));
     let best = null, bestScore = 0;
     for (const [cat, qs] of Object.entries(QUESTION_BANK)) {
         for (const q of qs) {
