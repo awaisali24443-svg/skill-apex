@@ -21,9 +21,13 @@
                     <span class="pill-label">LVL</span>
                     <span class="pill-value" id="home-level">--</span>
                 </div>
-                <div class="stat-pill streak-pill">
-                    <svg class="icon"><use href="assets/icons/feather-sprite.svg#zap"/></svg>
+                <div class="stat-pill streak-pill" title="Daily streak">
+                    <span aria-hidden="true">🔥</span>
                     <span class="pill-value" id="home-streak">0</span>
+                </div>
+                <div class="stat-pill coins-pill" title="Coins">
+                    <span aria-hidden="true">🪙</span>
+                    <span class="pill-value" id="home-coins">0</span>
                 </div>
             </div>
             
@@ -41,6 +45,11 @@
             </div>
         </div>
     </header>
+
+    <section id="daily-quests" class="card" style="padding:1rem 1.25rem;margin:1rem 0;">
+        <h3 style="margin:0 0 0.6rem;">🎯 Daily Quests</h3>
+        <div id="daily-quests-list" style="display:grid;gap:0.6rem;"></div>
+    </section>
 
     <section class="command-interface">
         <form id="command-form" class="cyber-input-form">

@@ -73,8 +73,28 @@ export function init() {
     const stats = gamificationService.getStats();
     if(elements.levelDisplay) elements.levelDisplay.textContent = stats.level;
     if(elements.streakDisplay) elements.streakDisplay.textContent = stats.currentStreak;
+    const coinsEl = document.getElementById('home-coins');
+    if (coinsEl) coinsEl.textContent = stats.coins || 0;
+    renderDailyQuests();
 
     renderResumeCard();
     runDiagnostics();
     setupEchoes();
+}
+
+
+function renderDailyQuests() {
+    const list = document.getElementById('daily-quests-list');
+    if (!list) return;
+    const quests = gamificationService.getDailyQuests();
+    list.innerHTML = quests.map(q => `
+        <div>
+            <div style="display:flex;justify-content:space-between;gap:1rem;">
+                <span>${q.isComplete ? '✅' : '⬜'} <strong>${q.name}</strong> — ${q.description}</span>
+                <span>${q.currentValue}/${q.target} · 🪙${q.reward}</span>
+            </div>
+            <div style="height:8px;border-radius:99px;background:rgba(127,127,127,0.25);margin-top:4px;">
+                <div style="height:100%;width:${q.progressPercent}%;border-radius:99px;background:var(--color-primary,#7c3aed);"></div>
+            </div>
+        </div>`).join('');
 }

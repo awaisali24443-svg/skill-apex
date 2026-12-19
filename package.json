@@ -1,6 +1,6 @@
 {
   "name": "knowledge-tester-web",
-  "version": "4.3.0",
+  "version": "4.4.0",
   "description": "Knowledge Tester \u2014 AI knowledge tester for KPK/Pakistan students. Gamified journeys, MDCAT/ETEA/board/KPPSC tracks, works fully offline with a built-in question bank; Gemini AI when a server key is configured.",
   "main": "server.js",
   "type": "module",

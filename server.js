@@ -19,7 +19,7 @@ import http from 'http';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = '4.3.0';
+const VERSION = '4.4.0';
 const API_KEY = (process.env.API_KEY || process.env.GEMINI_API_KEY || '').trim();
 const HF_API_KEY = (process.env.HF_API_KEY || '').trim();
 const PORT = process.env.PORT || 3000;
