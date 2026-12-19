@@ -32,7 +32,7 @@
 ## Gov-officer angle
 KP "Parho KP" reforms (Aug 2026) want digitised curriculum on phones,
 offline classes, Urdu/English/Pashto, AI personalisation, literacy
-+30-35% in 2 years. Skill Apex already demos: airplane-mode mock exam,
++30-35% in 2 years. Knowledge Tester already demos: airplane-mode mock exam,
 zero cost per student offline, KPK tracks, certificates.
 Demo tip: turn on airplane mode live in front of officers, run a mock.
 

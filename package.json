@@ -1,7 +1,7 @@
 {
-  "name": "skill-apex-web",
-  "version": "4.2.4",
-  "description": "Skill Apex \u2014 AI knowledge tester for KPK/Pakistan students. Gamified journeys, MDCAT/ETEA/board/KPPSC tracks, works fully offline with a built-in question bank; Gemini AI when a server key is configured.",
+  "name": "knowledge-tester-web",
+  "version": "4.3.0",
+  "description": "Knowledge Tester \u2014 AI knowledge tester for KPK/Pakistan students. Gamified journeys, MDCAT/ETEA/board/KPPSC tracks, works fully offline with a built-in question bank; Gemini AI when a server key is configured.",
   "main": "server.js",
   "type": "module",
   "scripts": {

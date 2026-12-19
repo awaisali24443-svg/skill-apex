@@ -1,5 +1,5 @@
 /**
- * Skill Apex — AI Knowledge Tester (v4)
+ * Knowledge Tester — AI Knowledge Tester (v4)
  *
  * Design rule for KPK classrooms: the app must NEVER be dead.
  * - With a Gemini API key: AI-generated questions (Hugging Face fallback).
@@ -19,7 +19,7 @@ import http from 'http';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VERSION = '4.2.4';
+const VERSION = '4.3.0';
 const API_KEY = (process.env.API_KEY || process.env.GEMINI_API_KEY || '').trim();
 const HF_API_KEY = (process.env.HF_API_KEY || '').trim();
 const PORT = process.env.PORT || 3000;
@@ -105,7 +105,7 @@ function offlineQuestions(topic, level, count = 5) {
 // ---------------------------------------------------------------------------
 // AI engine (optional layer on top of the offline bank)
 // ---------------------------------------------------------------------------
-const BASE_SYSTEM_INSTRUCTION = `You are the Skill Apex Neural Core, a world-class technical mentor for students in Pakistan.
+const BASE_SYSTEM_INSTRUCTION = `You are the Knowledge Tester Neural Core, a world-class technical mentor for students in Pakistan.
 Your goal is to forge elite learners. Your tone is professional, futuristic, and encouraging.
 Ensure technical accuracy is 100%. If a topic is complex, break it down using first-principles thinking.
 IMPORTANT: Your response must be strictly valid JSON according to the requested schema. Do not include markdown formatting like \`\`\`json.`;
@@ -277,7 +277,7 @@ app.post('/api/voice-token', voiceLimiter, async (req, res) => {
                     config: {
                         responseModalities: ['AUDIO'],
                         speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: 'Kore' } } },
-                        systemInstruction: 'You are the Skill Apex voice tutor for students in Khyber Pakhtunkhwa, Pakistan. Help with MDCAT, ETEA, IELTS, ISSB, CSS and board exam preparation. Speak clearly, mix simple English with occasional Urdu words when the student struggles, ask one question at a time, and keep answers short.',
+                        systemInstruction: 'You are the Knowledge Tester voice tutor for students in Khyber Pakhtunkhwa, Pakistan. Help with MDCAT, ETEA, IELTS, ISSB, CSS and board exam preparation. Speak clearly, mix simple English with occasional Urdu words when the student struggles, ask one question at a time, and keep answers short.',
                     },
                 },
             },
@@ -598,7 +598,7 @@ app.post('/api/roadmap', aiLimiter, async (req, res) => {
         day: d + 1,
         task: [
             `Set up your notebook/app space for ${goal}; write your "why" and target date.`,
-            `Learn the 20 most important basics of ${goal}; quiz yourself in Skill Apex.`,
+            `Learn the 20 most important basics of ${goal}; quiz yourself in Knowledge Tester.`,
             `Practice session + save every mistake to Library for spaced repetition.`,
             `Teach today's topic to a friend/family member in simple words.`,
             `Timed drill: 15 questions/tasks, note weak areas honestly.`,
@@ -611,7 +611,7 @@ app.post('/api/roadmap', aiLimiter, async (req, res) => {
         totalHours: Math.round((minutesPerDay * targetDays) / 60),
         roadmap, firstWeek,
         tutorNote: `Assalamualaikum! I am your personal tutor for ${goal}. ${minutesPerDay} minutes daily for ${targetDays} days beats 5 hours once a week. Start Phase 1 today, protect your streak, and bring me your mistakes — that is where learning hides.`,
-        generatedBy: 'Skill Apex on-device tutor engine (works offline; AI enriches when online)',
+        generatedBy: 'Knowledge Tester on-device tutor engine (works offline; AI enriches when online)',
         source: 'offline-tutor',
     });
 });
@@ -690,5 +690,5 @@ app.use((err, req, res, next) => {
 });
 
 server.listen(PORT, () => console.log(
-    `Skill Apex v${VERSION} online on port ${PORT} | AI: ${ai ? 'Gemini' : HF_API_KEY ? 'Hugging Face' : 'offline bank'} | Offline questions: ${BANK_TOTAL}`
+    `Knowledge Tester v${VERSION} online on port ${PORT} | AI: ${ai ? 'Gemini' : HF_API_KEY ? 'Hugging Face' : 'offline bank'} | Offline questions: ${BANK_TOTAL}`
 ));

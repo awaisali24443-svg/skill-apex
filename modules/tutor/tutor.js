@@ -71,7 +71,7 @@ async function generateRoadmap() {
             <h3>Your First 7 Days</h3>
             ${data.firstWeek.map(d => `<p style="margin:0.3rem 0;"><strong>Day ${d.day}:</strong> ${esc(d.task)}</p>`).join('')}
             <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1rem;">
-                <button class="btn btn-primary" id="roadmap-start">Start This Journey in Skill Apex</button>
+                <button class="btn btn-primary" id="roadmap-start">Start This Journey in Knowledge Tester</button>
                 <button class="btn" id="roadmap-print">Print / Save Roadmap</button>
             </div>
             <p style="opacity:0.7;font-size:0.85rem;margin-top:0.8rem;">${esc(data.generatedBy)}</p>
@@ -127,7 +127,7 @@ async function toggleExpoMode() {
     box.innerHTML = `
         <div class="card" style="padding:1.5rem;border:2px solid var(--color-primary,#7c3aed);">
             <h2 style="margin-top:0;">🏛️ Expo Mode — Minister Dashboard</h2>
-            <p>Skill Apex aligns with KP <strong>Parho KP</strong> reforms: digitised learning on phones, offline-first, Urdu/English/Pashto, AI personalisation.</p>
+            <p>Knowledge Tester aligns with KP <strong>Parho KP</strong> reforms: digitised learning on phones, offline-first, Urdu/English/Pashto, AI personalisation.</p>
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;text-align:center;">
                 <div><div class="expo-stat">${status.offlineBankQuestions || 205}</div>offline questions</div>
                 <div><div class="expo-stat">${exams.length || 8}</div>national exam mocks</div>

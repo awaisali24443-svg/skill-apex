@@ -1,8 +1,8 @@
-# Skill Apex — AI Knowledge Tester
+# Knowledge Tester — AI Knowledge Tester
 
 **Test your knowledge. Level up. Built for the students of Khyber Pakhtunkhwa.**
 
-Skill Apex turns exam preparation into a game: pick a study track, climb
+Knowledge Tester turns exam preparation into a game: pick a study track, climb
 levels of 5 questions each, get instant explanations for every answer,
 earn XP, keep your streak, and compete on the leaderboard.
 

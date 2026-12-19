@@ -1,5 +1,5 @@
 {
-  "name": "Skill Apex",
+  "name": "Knowledge Tester",
   "description": "An AI-powered learning journey application using vanilla JavaScript and the Gemini API.",
   "requestFramePermissions": [
     "microphone"

@@ -163,8 +163,8 @@ async function finishLevel() {
         shareBtn.onclick = async () => {
             try {
                 await navigator.share({
-                    title: 'Skill Apex Mastery',
-                    text: `I just mastered ${levelContext.topic} Level ${levelContext.level} on Skill Apex with ${Math.round(passRate * 100)}% precision! 🚀`,
+                    title: 'Knowledge Tester Mastery',
+                    text: `I just mastered ${levelContext.topic} Level ${levelContext.level} on Knowledge Tester with ${Math.round(passRate * 100)}% precision! 🚀`,
                     url: 'https://skill-apex.onrender.com'
                 });
                 showToast('Victory broadcasted!', 'success');

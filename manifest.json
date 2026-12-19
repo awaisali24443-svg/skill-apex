@@ -1,7 +1,7 @@
 
 {
-    "name": "Skill Apex",
-    "short_name": "Skill Apex",
+    "name": "Knowledge Tester",
+    "short_name": "Knowledge Tester",
     "description": "A streamlined, AI-powered quiz application to forge new skills instantly.",
     "start_url": "/",
     "display": "standalone",

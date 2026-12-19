@@ -1,9 +1,9 @@
 /**
- * @file Service Worker for Skill Apex PWA
+ * @file Service Worker for Knowledge Tester PWA
  * @version 4.0.0 (Offline bank + KPK tracks)
  */
 
-const CACHE_NAME = 'skill-apex-v4.0.0';
+const CACHE_NAME = 'knowledge-tester-v4.3.0';
 const FONT_CACHE_NAME = 'google-fonts-v2';
 
 const ESSENTIAL_ASSETS = [

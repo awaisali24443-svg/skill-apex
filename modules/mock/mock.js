@@ -17,7 +17,7 @@ export async function init() {
     const list = document.getElementById('mock-exam-list');
     const exams = await apiService.fetchExams();
     if (!exams.length) {
-        list.innerHTML = '<p>Mock exams unavailable — check your connection to the Skill Apex server.</p>';
+        list.innerHTML = '<p>Mock exams unavailable — check your connection to the Knowledge Tester server.</p>';
         return;
     }
     list.innerHTML = '';
@@ -153,14 +153,14 @@ function finish(timeUp) {
 
 function downloadCertificate(result) {
     const name = firebaseService.getUserName();
-    const displayName = (!name || name === 'Agent') ? 'Skill Apex Student' : name;
+    const displayName = (!name || name === 'Agent') ? 'Knowledge Tester Student' : name;
     const canvas = document.createElement('canvas');
     canvas.width = 1200; canvas.height = 850;
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, 1200, 850);
     ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 10; ctx.strokeRect(40, 40, 1120, 770);
     ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center';
-    ctx.font = 'bold 54px sans-serif'; ctx.fillText('SKILL APEX', 600, 150);
+    ctx.font = 'bold 54px sans-serif'; ctx.fillText('KNOWLEDGE TESTER', 600, 150);
     ctx.font = '30px sans-serif'; ctx.fillStyle = '#c4b5fd';
     ctx.fillText('Certificate of Achievement', 600, 210);
     ctx.fillStyle = '#ffffff'; ctx.font = '26px sans-serif';
@@ -173,7 +173,7 @@ function downloadCertificate(result) {
     ctx.fillText(new Date(result.date).toDateString(), 600, 600);
     ctx.fillText('Made in Shabqadar, Khyber Pakhtunkhwa · skill-apex.onrender.com', 600, 740);
     const a = document.createElement('a');
-    a.download = `skill-apex-certificate-${result.exam}.png`;
+    a.download = `knowledge-tester-certificate-${result.exam}.png`;
     a.href = canvas.toDataURL('image/png');
     a.click();
     showToast('Certificate downloaded.', 'success');

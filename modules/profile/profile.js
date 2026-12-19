@@ -260,8 +260,8 @@ export function init() {
                 try {
                     const name = elements.nameDisplay.textContent;
                     await navigator.share({
-                        title: `${name}'s Skill Apex Profile`,
-                        text: `Check out my stats on Skill Apex! I've completed ${elements.statQuizzes.textContent} quizzes.`,
+                        title: `${name}'s Knowledge Tester Profile`,
+                        text: `Check out my stats on Knowledge Tester! I've completed ${elements.statQuizzes.textContent} quizzes.`,
                         url: elements.recruiterInput.value
                     });
                 } catch(e) { console.log("Share skipped"); }
